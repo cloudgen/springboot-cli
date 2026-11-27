@@ -12,9 +12,12 @@
 #
 # Usage:
 #   ./tests/run.sh
+#   ./tests/run.sh <subject>
 #   sh tests/run.sh
 #
+# One subject per script. The default subject is all.
 # Exit 0 when all assertions pass; non-zero when any fail.
+# An unknown subject exits 2.
 #
 # Requirements: POSIX sh, curl, python3 (local channel), sha256sum, grep
 # =============================================================================
@@ -30,14 +33,20 @@ export SCRIPT
 
 # shellcheck source=helpers.sh
 . "${TESTS_ROOT}/helpers.sh"
-# shellcheck source=test_cli.sh
-. "${TESTS_ROOT}/test_cli.sh"
-# shellcheck source=test_install_lifecycle.sh
-. "${TESTS_ROOT}/test_install_lifecycle.sh"
+# shellcheck source=test_cli_surface.sh
+. "${TESTS_ROOT}/test_cli_surface.sh"
+# shellcheck source=test_storage.sh
+. "${TESTS_ROOT}/test_storage.sh"
+# shellcheck source=test_menu.sh
+. "${TESTS_ROOT}/test_menu.sh"
 # shellcheck source=test_domain.sh
 . "${TESTS_ROOT}/test_domain.sh"
+# shellcheck source=test_install_lifecycle.sh
+. "${TESTS_ROOT}/test_install_lifecycle.sh"
 # shellcheck source=test_online_curl_install.sh
 . "${TESTS_ROOT}/test_online_curl_install.sh"
+# shellcheck source=test_uname.sh
+. "${TESTS_ROOT}/test_uname.sh"
 
 PASS=0
 FAIL=0
@@ -62,10 +71,29 @@ if [ ! -x "${SCRIPT}" ]; then
     chmod +x "${SCRIPT}" 2>/dev/null || true
 fi
 
-run_test_cli
-run_test_install_lifecycle
-run_test_online_curl_install
-run_test_domain
+case "${1:-all}" in
+    all)
+        run_test_cli_surface
+        run_test_storage
+        run_test_menu
+        run_test_domain
+        run_test_install_lifecycle
+        run_test_online_curl_install
+        run_test_uname
+        ;;
+    cli-surface|surface) run_test_cli_surface ;;
+    storage) run_test_storage ;;
+    menu) run_test_menu ;;
+    domain) run_test_domain ;;
+    install-lifecycle|lifecycle) run_test_install_lifecycle ;;
+    online-curl|curl) run_test_online_curl_install ;;
+    uname) run_test_uname ;;
+    *)
+        printf 'Unknown test subject: %s\n' "${1}" >&2
+        printf 'Use: all, cli-surface, storage, menu, domain, install-lifecycle, online-curl, uname\n' >&2
+        exit 2
+        ;;
+esac
 
 printf '\n== summary ==\n'
 printf 'PASS=%s FAIL=%s SKIP=%s\n' "${PASS}" "${FAIL}" "${SKIP}"

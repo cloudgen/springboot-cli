@@ -168,6 +168,7 @@ ci_stop_channel() {
 
 # Isolated HOME + USER_BIN for install tests. Sets CI_HOME, CI_USER_BIN.
 ci_isolated_env() {
+    CI_HOME_PREV="${HOME:-}"
     CI_HOME=$(mktemp -d "${TMPDIR:-/tmp}/sb2-home.XXXXXX")
     CI_USER_BIN="${CI_HOME}/.local/bin"
     mkdir -p "${CI_USER_BIN}"
@@ -179,9 +180,18 @@ ci_isolated_env() {
 
 ci_cleanup_env() {
     if [ -n "${CI_HOME:-}" ] && [ -d "${CI_HOME}" ]; then
-        rm -rf "${CI_HOME}"
+        _drop="${CI_HOME}"
         CI_HOME=
         CI_USER_BIN=
+        # The scratch directory is HOME while a case runs. Point HOME back
+        # before removal so a guarded rm does not treat the scratch dir as
+        # the login home.
+        if [ -n "${CI_HOME_PREV:-}" ]; then
+            HOME="${CI_HOME_PREV}"
+            export HOME
+        fi
+        rm -rf "${_drop}"
+        unset _drop
     fi
 }
 
@@ -220,4 +230,18 @@ require_cmd() {
         return 1
     fi
     return 0
+}
+
+# Remove one volatile cache leaf created by a test process.
+# Only /dev/shm/cache and /tmp/cache leaves. Never a home path.
+sm_drop_cache_leaf() {
+    _leaf="${1:-}"
+    case "${_leaf}" in
+        /dev/shm/cache/cache-springboot-cli-*|/tmp/cache/cache-springboot-cli-*)
+            if [ -d "${_leaf}" ]; then
+                rm -rf "${_leaf}"
+            fi
+            ;;
+    esac
+    unset _leaf
 }

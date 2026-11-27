@@ -1,5 +1,5 @@
 **file**: docs/requirements/requirement-shell-script-coding.md
-**Status**: Active (Version 1.0.0)
+**Status**: Active (Version 1.1.0)
 **Philosophy**: CIAO **v2.10.2** / CIAO-Lite (Caution • Intentional • Anti-fragile • Over-engineered / Over-protect)
 
 ## 1. Purpose
@@ -30,7 +30,7 @@ It owns residual coding rules for the single-file bash ship unit `src/springboot
 | Surface | What you open | What for |
 |---------|---------------|----------|
 | `src/springboot-cli` | program file people install | coding of helpers |
-| `tests/test_cli.sh` | suite | TP-MOD / TP-U |
+| `tests/test_cli_surface.sh` | suite | TP-MOD / TP-U |
 
 | You do… | What it means | What you type |
 |---------|---------------|---------------|
@@ -65,18 +65,19 @@ It owns residual coding rules for the single-file bash ship unit `src/springboot
 5. External rc / SDKMAN init **MUST** go through `util_source_external_safe` (nounset-safe).  
 6. **MUST** keep CIAO Protection Zone / `!!! DO NOT MODIFY OR SIMPLIFY !!!` comments on prompt and output helpers. Simplifying those bodies is a regression.  
 7. **MUST NOT** cite `template-*` / `skill-*` as behavioral authority in product source (modular peer §2.3.1).  
-8. New helpers **MUST** use an existing prefix family (`out_*` / `inst_*` / `app_*` / `util_*` / `ver_*` / `path_*` / `payload_*` / domain `setup_*`) — modular peer.
+8. New helpers **MUST** use an existing prefix family (`out_*` / `inst_*` / `app_*` / `util_*` / `ver_*` / `path_*` / `payload_*` / domain `setup_*`) — modular peer.  
+9. The host line **MUST** come from `util_uname`. Product code **MUST NOT** call the `uname` binary outside that function. `--uname-s WORD` and `--uname-a WORD` inject the `-s` and `-a` lines. The WORD is data: do not `eval` it, pass it to `sh -c`, or splice it into a command string. `-m`, `-o`, `-r`, and a bare call always run the real `uname`. Do not test for the binary with `command -v uname`.
 
 ### 2.4 Implementation Notes (this project)
 
 | Item | Value |
 |------|--------|
 | **Ship unit** | `src/springboot-cli` (`#!/bin/bash`) |
-| **VERSION SSOT** | `VERSION="2.0.0"` |
+| **VERSION SSOT** | `VERSION="2.1.0"` |
 | **Nounset** | `set -u` at script top |
 | **TTY SSOT** | Script top `[ -t 0 ] && [ -t 1 ] && TTY=1` after `: "${TTY:=0}"`; `prompt_*` consume `TTY` |
 | **Safe source** | `util_source_external_safe` |
-| **Tests** | TP-MOD-01/02 · TP-U-01/03/04/05/06 in `tests/test_cli.sh` / `tests/test_online_curl_install.sh` |
+| **Tests** | TP-MOD-01/02 · TP-U-01/03/04/05/06 in `tests/test_cli_surface.sh` / `tests/test_online_curl_install.sh` |
 
 ### 2.5 Why This Requirement Exists (Direct CIAO Alignment)
 
@@ -126,9 +127,9 @@ Detect (typical): Termux — `PREFIX` contains `com.termux`. Git Bash — `MSYST
 | `docs/requirements/requirement-shell-interactive-vs-noninteractive.md` | TTY / prompts |
 | `docs/requirements/requirement-shell-cli-storage.md` | Scratch roots |
 | `src/springboot-cli` | Implementation under test |
-| `tests/test_cli.sh` | TP-MOD / TP-U |
+| `tests/test_cli_surface.sh` | TP-MOD / TP-U |
 
-**Last Updated**: 2026-09-06  
+**Last Updated**: 2026-11-27  
 **Owner**: springboot-cli project maintainers  
 **Alignment**: Registry `docs/requirements/index.md`; CIAO (https://github.com/cloudgen/ciao); CIAO-Lite.
 
@@ -136,8 +137,9 @@ Detect (typical): Termux — `PREFIX` contains `com.termux`. Git Bash — `MSYST
 
 | TP-ID | Suite | Status |
 |-------|-------|--------|
-| TP-MOD-01 | `tests/test_cli.sh` | have |
-| TP-MOD-02 | `tests/test_cli.sh` | have |
-| TP-U-01 / TP-U-03 / TP-U-05 | `tests/test_cli.sh` | have |
+| TP-MOD-01 | `tests/test_cli_surface.sh` | have |
+| TP-MOD-02 | `tests/test_cli_surface.sh` | have |
+| TP-U-01 / TP-U-03 / TP-U-05 | `tests/test_cli_surface.sh` | have |
 | TP-U-04 | `tests/test_online_curl_install.sh` | have |
-| TP-U-06 | `tests/test_cli.sh` | have (TTY consume / no live `[ -t` in `prompt_*`) |
+| TP-U-06 | `tests/test_cli_surface.sh` | have (TTY consume / no live `[ -t` in `prompt_*`) |
+| TP-UNAME-01..04 | `tests/test_uname.sh` | have (`util_uname` only; `--uname-s` / `--uname-a`) |

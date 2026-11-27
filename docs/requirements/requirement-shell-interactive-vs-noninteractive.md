@@ -42,7 +42,7 @@ It defines interactive vs non-interactive behavior for this shell project (globa
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli` |
 | **Shebang / runtime** | `#!/bin/bash` (SDKMAN requires bash) |
@@ -294,7 +294,7 @@ Mode-related work for springboot-cli is **not done** if any of the following fai
 
 | TP family / ID | Suite | Status |
 |----------------|-------|--------|
-| **TP-CLI-07,11** | `tests/test_cli.sh` | have |
+| **TP-CLI-07,11** | `tests/test_cli_surface.sh` | have |
 | **TP-CURP-*** | `tests/test_online_curl_install.sh` | have |
 
 **Suite map:** `tests/README.md` (TP labels in suite files).

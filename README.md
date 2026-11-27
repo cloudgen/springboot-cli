@@ -1,6 +1,6 @@
 # springboot-cli - Spring Boot 3.3.5 or 2.7.18 in one command
 
-![Version](https://img.shields.io/badge/Version-2.0.0-blue?style=flat-square)
+![Version](https://img.shields.io/badge/Version-2.1.0-blue?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 [![CIAO](https://img.shields.io/badge/Philosophy-CIAO%20(Caution%20%E2%80%A2%20Intentional%20%E2%80%A2%20Anti--fragile%20%E2%80%A2%20Over--engineered)-purple.svg)](https://github.com/cloudgen/ciao)
 [![Stars](https://img.shields.io/github/stars/cloudgen/springboot-cli?style=flat-square)](https://github.com/cloudgen/springboot-cli)
@@ -25,7 +25,7 @@
 |---------|---------------|---------------|
 | Install the CLI | Downloads this program and checks the companion digest. Does not install SDKMAN, Java, Maven, or the demo, and does not start an app. | `curl -fsSL https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli \| bash` |
 | Install the demo | Installs SDKMAN, Java 21, Maven, and the Boot 3.3.5 project. Does not start the app. | `springboot-cli setup` |
-| Open the menu | On a terminal, no command shows Boot 3, Boot 2, setup only, language, and self-management. Pick 1 to start Boot 3.3.5. | `springboot-cli` |
+| Open the menu | On a terminal, no command shows rows 1, 2, 3, 6, and 7. Pick 1 to start Boot 3.3.5. | `springboot-cli` |
 | Start the demo | Builds and starts the Boot 3.3.5 app. Re-runs keep your `pom.xml` unless you ask to reset. | `springboot-cli run` |
 | Run the Boot 2 demo | Same program, Java 8 and Spring Boot 2.7.18, in `~/springboot-springboot2`. | `springboot-cli setup --springboot2` then `springboot-cli run --springboot2` |
 | Update this program | Replaces only the CLI script from the channel. Does not wipe the demo folder. | `springboot-cli self-update` |
@@ -44,7 +44,7 @@ Published at [github.com/cloudgen/springboot-cli](https://github.com/cloudgen/sp
 - Separate default folders: `~/springboot-springboot-cli` (port 8080) and `~/springboot-springboot2` (port 8081)
 - **Project preservation by default** — re-runs keep your existing files (`pom.xml`, sources, properties)
 - Self-management of this program: `self-update`, `version-check`, `self-uninstall`
-- On a terminal, `springboot-cli` with no command opens a numbered menu (Boot 3, Boot 2, setup only, 13 languages, self-management). `menu` and `main` open the same tree
+- On a terminal, `springboot-cli` with no command opens a numbered menu. Rows 1 and 2 start Boot 3.3.5 and Boot 2.7.18. Row 3 is setup only. Row 6 is self-management (61 through 66). Row 7 is the language board (71 through 83, thirteen languages). `menu` and `main` open the same tree
 - Flags: `--springboot2`/`--springboot3`/`--boot`, `--force`/`--reset`, `--project-dir`, `--project-base`/`--base-path`, `--prefix`, `--port`, `--no-run`, `--quiet`, `--json`
 - Multi-shell PATH setup (bash, zsh, fish)
 - Defensive CIAO style with safe defaults and anti-simplification guards
@@ -86,10 +86,95 @@ The program **downloads the companion digest itself**. You do **not** set `CHECK
 
 Optional `CHECKSUM=<hex>` is a **CI / out-of-band pin only**. It is not a help command and is not a stronger same-channel guarantee than the automatic sidecar.
 
+### Main menu
+
+On a terminal, `springboot-cli` with no command shows this list. The short name is bold. The explanation is italic. These transcripts leave the color codes out. The choose-prompt has one trailing space.
+
+![Front menu](screenshots/front.png)
+
+![Setup only](screenshots/setup.png)
+
+![Language](screenshots/language.png)
+
+![Self-management](screenshots/self-management.png)
+
+![German front menu](screenshots/german.png)
+
+```text
+[INFO] **springboot-cli**(*2.1.0*)
+1. **Spring Boot 3.3.5**: *set up and run Spring Boot 3.3.5 on Java 21*
+2. **Spring Boot 2.7.18**: *set up and run Spring Boot 2.7.18 on Java 8*
+3. **Setup only**: *write the project and do not start it*
+6. **self-management**: *payload install, version, update, and remove this CLI*
+7. **language**: *display language for this menu*
+9. Exit
+Choose a number, or type the command name: 
+```
+
+Choosing **3** opens:
+
+```text
+[INFO] **springboot-cli**(*2.1.0*)
+31. **Spring Boot 3.3.5**: *write the Boot 3 project and do not start it*
+32. **Spring Boot 2.7.18**: *write the Boot 2 project and do not start it*
+0. Back
+Choose a number, or type the command name: 
+```
+
+Choosing **7** opens:
+
+```text
+[INFO] **springboot-cli**(*2.1.0*)
+71. **English**: *use English for this menu*
+72. **简体中文**: *此菜单使用简体中文*
+73. **繁體中文**: *此選單使用繁體中文*
+74. **Español**: *usar español en este menú*
+75. **العربية**: *استخدم العربية لهذه القائمة*
+76. **Français**: *utiliser le français pour ce menu*
+77. **Português**: *usar português neste menu*
+78. **Русский**: *использовать русский для этого меню*
+79. **Deutsch**: *Deutsch für dieses Menü verwenden*
+80. **日本語**: *このメニューを日本語にする*
+81. **한국어**: *이 메뉴를 한국어로 표시한다*
+82. **Nederlands**: *Nederlands voor dit menu gebruiken*
+83. **Ελληνικά**: *χρήση ελληνικών για αυτό το μενού*
+0. Back
+Choose a number, or type the command name: 
+```
+
+Choosing **6** opens:
+
+```text
+[INFO] **springboot-cli**(*2.1.0*)
+61. **install**: *install the Spring Boot payload (default Boot 3.3.5)*
+62. **version**: *show the local CLI version*
+63. **about**: *show diagnostics*
+64. **version-check**: *compare local and remote CLI versions*
+65. **self-update**: *update this CLI from the channel*
+66. **self-uninstall**: *remove this CLI*
+0. Back
+Choose a number, or type the command name: 
+```
+
+Choosing **7** then **79** returns to the front board in German:
+
+```text
+[INFO] **springboot-cli**(*2.1.0*)
+1. **Spring Boot 3.3.5**: *Spring Boot 3.3.5 auf Java 21 einrichten und starten*
+2. **Spring Boot 2.7.18**: *Spring Boot 2.7.18 auf Java 8 einrichten und starten*
+3. **Nur einrichten**: *das Projekt schreiben und nicht starten*
+6. **Selbstverwaltung**: *Spring-Boot-Nutzlast installieren, Version zeigen, aktualisieren und dieses CLI entfernen*
+7. **Sprache**: *Anzeigesprache dieses Menüs*
+9. Beenden
+Wählen Sie eine Nummer oder geben Sie den Befehlsnamen ein: 
+```
+
+`9` leaves. `0` on a submenu goes back. A number that is not on the list reprints that list.
+
 ## Usage
 
 ```bash
-springboot-cli                          # terminal: numbered menu; pipe: install or update this CLI only
+springboot-cli                          # terminal: numbered menu (rows 1, 2, 3, 6, 7); pipe: install or update this CLI only
 springboot-cli setup                    # SDKMAN, Java, Maven, and the Boot 3.3.5 demo (no app start)
 springboot-cli run                      # build and start the demo
 springboot-cli menu                     # same numbered menu (needs a terminal)
@@ -111,6 +196,7 @@ springboot-cli self-uninstall           # Remove this program from the system
 springboot-cli help                     # Show this help
 springboot-cli --debug version          # Extra diagnostics on stderr (not under --json)
 springboot-cli --force-user version     # Prefer ~/.local/bin for this CLI
+springboot-cli --uname-s WORD           # test fixture for the host line; not a command and not a menu row
 ```
 
 ### Key behaviors
@@ -170,4 +256,4 @@ MIT. See [`LICENSE.md`](./LICENSE.md).
 
 ## Last Update
 
-2026-10-07 — Product version **2.0.0**. The command is **springboot-cli** (release 1.0.1 installed `springboot3`). A pipe with no command installs this CLI only. `springboot-cli setup` installs SDKMAN, Java, Maven, and the demo and does not start the app. The default Boot 3 folder is `~/springboot-springboot-cli`. A terminal with no command opens the numbered menu. `--springboot3` and `--springboot2` stay the Boot line switches.
+2026-11-27 — Product version **2.1.0**. Front row **6** is self-management (61 through 66). Front row **7** is language (71 through 83). Front row **8** is not a row. A pipe with no command still installs this CLI only. `setup` still installs the demo and does not start the app. `--springboot3` and `--springboot2` stay the Boot line switches.

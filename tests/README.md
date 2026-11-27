@@ -2,13 +2,17 @@
 
 POSIX `/bin/sh` CI suite for the Type O-P + domain ship unit `src/springboot-cli`.
 
-Specialized from the **springboot2** bootstrap suite: same layout (runner, helpers, CLI, install lifecycle, online curl, domain) with product identity and Boot **3.3.5** / Java **21** pins.
+Specialized from the **springboot2** bootstrap suite: runner, helpers, and one subject script per area, with product identity and Boot **3.3.5** / Java **21** pins.
 
 ## Run locally
 
 ```sh
 ./tests/run.sh
+./tests/run.sh menu
+./tests/run.sh uname
 ```
+
+Subjects: `all` (default), `cli-surface` (`surface`), `storage`, `menu`, `domain`, `install-lifecycle` (`lifecycle`), `online-curl` (`curl`), `uname`. An unknown subject exits 2.
 
 Requires: `sh`, `curl`, `python3` (local HTTP channel), `sha256sum`, `grep`.
 
@@ -18,7 +22,10 @@ No public network for core lifecycle: install tests serve the checkout over `127
 
 | Suite | File | Focus |
 |-------|------|--------|
-| CLI surface | `test_cli.sh` | **TP-CLI-*** + **TP-U-*** / **TP-CSUM-05** / **TP-MOD-*** / **TP-MENU-01..04** / **TP-LANG-01**: syntax, companion, version/help/about, quiet/json, cache folder, unknown, zero-arg fail, set -u, modular prefixes, TTY menu, language leaf, TTY consume (TP-U-06) |
+| CLI surface | `test_cli_surface.sh` | **TP-CLI-*** except storage **TP-CLI-05** / **TP-CLI-12**, plus **TP-U-*** (except **TP-U-04**), **TP-CSUM-05**, **TP-MOD-***: syntax, companion, version/help/about, quiet/json, unknown, set -u, modular prefixes, TTY consume (TP-U-06) |
+| Storage | `test_storage.sh` | **TP-CLI-05** and **TP-CLI-12**: cache chain, persistence, mode 0700 |
+| Menu | `test_menu.sh` | **TP-MENU-01..04** and **TP-LANG-01**: front rows 6 and 7, old numbers are not rows, language leaf `de` on choice 79 |
+| Uname | `test_uname.sh` | **TP-UNAME-01..04**: `util_uname` only, `--uname-s` / `--uname-a` |
 | Install lifecycle | `test_install_lifecycle.sh` | **TP-LC-*** + **TP-CSUM-***: pipe is CLI only, `setup` payload, install/uninstall, self-*, downgrade, checksum pin, bad channel |
 | Online curl install | `test_online_curl_install.sh` | **TP-CURL-*** (+ **TP-U-04** pipe): local channel pipes; optional `RUN_ONLINE_CURL_TESTS=1` |
 | Domain | `test_domain.sh` | **TP-DOM-*** plus **TP-MENU-05**: default Boot 3.3.5 pin, opt-in Boot 2.7.18 line switch (a TTY with `--springboot2` is not the menu), scaffold, preserve/reset, JSON, status/reinstall, payload uninstall isolation |
@@ -68,6 +75,7 @@ No secrets and no root.
 
 | Date | Result |
 |------|--------|
+| 2026-11-27 | **PASS=373 FAIL=0 SKIP=1** (2.1.0, menu card, `util_uname`, subject scripts; SKIP is TP-CURL-09) |
 | 2026-10-07 | **PASS=335 FAIL=0 SKIP=1** (2.0.0, command `springboot-cli`, CLI-only pipe) |
 | 2026-10-07 | **PASS=320 FAIL=0 SKIP=1** (1.0.1, domain SDKMAN / TP-DOM-12) |
 | 2026-10-07 | **PASS=314 FAIL=0 SKIP=1** (1.0.1, ship unit `src/springboot-cli`) |

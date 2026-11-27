@@ -3,10 +3,10 @@
 Maps **TP-*** coverage to automated or documented checks.  
 **Suite entry:** `./tests/run.sh`  
 **Ship unit:** `src/springboot-cli`  
-**Product VERSION:** 2.0.0  
+**Product VERSION:** 2.1.0  
 **Domain pins:** default Spring Boot **3.3.5** · Java **21** (`21.0.10-tem` Temurin); opt-in Spring Boot **2.7.18** · Java **8** (`8.0.472-amzn`); Maven **3.9.14**  
-**Last plan update:** 2026-10-07 (cache-folder storage, TTY menu, menu language)  
-**Last suite run:** see latest `reports/`
+**Last plan update:** 2026-11-27 (menu card 6/7, `util_uname`, subject scripts; prior actor who-is-who **TP-ARS-01..03** todo)  
+**Last suite run:** 2026-11-27 `./tests/run.sh` PASS=373 FAIL=0 SKIP=1 (TP-CURL-09)
 
 Status: **have** = automated today · **todo** = needed · **optional** · **manual** · **n/a** · **skip** (environment)
 
@@ -22,7 +22,8 @@ Status: **have** = automated today · **todo** = needed · **optional** · **man
 | Unknown command fail-closed (+ JSON) | have | TP-CLI-06 |
 | Quiet / set -u HOME / storage isolation | have | TP-CLI-07 · TP-CLI-11 · TP-CLI-05 |
 | Bare pipe installs or updates the CLI and does not enter the payload | have | TP-LC-01 · TP-DOM-03 · TP-CURL-02 |
-| TTY numbered menu and menu language | have | TP-MENU-01..05 · TP-LANG-01 |
+| TTY numbered menu and menu language | have | TP-MENU-01..05 · TP-LANG-01 · front **6** / **7** |
+| util_uname and --uname-s / --uname-a | have | TP-UNAME-01..04 |
 | Payload install / uninstall isolation | have | TP-LC-02..03 · TP-DOM-04 · TP-DOM-09 |
 | Ship-unit self-update / self-uninstall / version-check | have | TP-LC-04..07 |
 | Refuse silent downgrade | have | TP-LC-08 |
@@ -34,6 +35,7 @@ Status: **have** = automated today · **todo** = needed · **optional** · **man
 | Modular prefix hygiene as primary TP | have | TP-MOD-01 · TP-MOD-02 |
 | TTY consume (no live `[ -t` in `prompt_*`) | have | TP-U-06 |
 | Type 1 elev / TTY privilege traps | n/a | Product does not claim Type 1 elev law |
+| Actor / role / subject table (three columns, Subject None) | todo | TP-ARS-01..03 |
 
 ---
 
@@ -43,17 +45,17 @@ Status: **have** = automated today · **todo** = needed · **optional** · **man
 
 | TP-ID | Intent | Suite | Primary requirement(s) | Status |
 |-------|--------|-------|------------------------|--------|
-| TP-CLI-01 | `bash -n` + companion digest matches ship unit | `tests/test_cli.sh` | cli-interface · automatic-checksum | **have** |
-| TP-CLI-02 | `version` human + `--json` fields | test_cli | cli-interface · output | **have** |
-| TP-CLI-03 | `help` lists version-check, self-*, install/uninstall, domain flags, `--debug` / `--force-user` / `--force-root`, Environment `SCRIPT_URL`, Boot pin; layer wording | test_cli | cli-interface · payload-online-install · domain | **have** |
-| TP-CLI-04 | `help --json` / `about --json` success types; about no CHECKSUM | test_cli | output · automatic-checksum | **have** |
-| TP-CLI-05 | about cache fields (`cache_used`, `cache_preferred`, `cache_fallback`, `cache_fallback_2`, `persistence_storage`, `effective_storage`) + isolated HOME | test_cli | cli-storage | **have** |
-| TP-CLI-06 | unknown command fail-closed human + JSON | test_cli | cli-interface · output | **have** |
-| TP-CLI-07 | quiet suppresses non-error noise on version path | test_cli | output | **have** |
-| TP-CLI-08 | unknown option (`--*`) fail-closed, not silently ignored | test_cli | cli-interface | **have** |
-| TP-CLI-09 | zero-arg / Type O related CLI gates (suite labels) | test_cli | zero-arguments | **have** |
-| TP-CLI-11 | `env -u HOME` / defensive env still serves version | test_cli | self-management · defensive | **have** |
-| TP-CLI-12 | Host cache chains, silent skip of preferred, leaf mode 0700, persistence is not the install bin | test_cli | cli-storage | **have** |
+| TP-CLI-01 | `bash -n` + companion digest matches ship unit | `tests/test_cli_surface.sh` | cli-interface · automatic-checksum | **have** |
+| TP-CLI-02 | `version` human + `--json` fields | test_cli_surface | cli-interface · output | **have** |
+| TP-CLI-03 | `help` lists version-check, self-*, install/uninstall, domain flags, `--debug` / `--force-user` / `--force-root`, Environment `SCRIPT_URL`, Boot pin; layer wording | test_cli_surface | cli-interface · payload-online-install · domain | **have** |
+| TP-CLI-04 | `help --json` / `about --json` success types; about no CHECKSUM | test_cli_surface | output · automatic-checksum | **have** |
+| TP-CLI-05 | about cache fields (`cache_used`, `cache_preferred`, `cache_fallback`, `cache_fallback_2`, `persistence_storage`, `effective_storage`) + isolated HOME | test_storage | cli-storage | **have** |
+| TP-CLI-06 | unknown command fail-closed human + JSON | test_cli_surface | cli-interface · output | **have** |
+| TP-CLI-07 | quiet suppresses non-error noise on version path | test_cli_surface | output | **have** |
+| TP-CLI-08 | unknown option (`--*`) fail-closed, not silently ignored | test_cli_surface | cli-interface | **have** |
+| TP-CLI-09 | zero-arg / Type O related CLI gates (suite labels) | test_cli_surface | zero-arguments | **have** |
+| TP-CLI-11 | `env -u HOME` / defensive env still serves version | test_cli_surface | self-management · defensive | **have** |
+| TP-CLI-12 | Host cache chains, silent skip of preferred, leaf mode 0700, persistence is not the install bin | test_storage | cli-storage | **have** |
 
 **Note:** Number **10** unused in this product suite (not a fail — avoid inventing rows).
 
@@ -61,11 +63,11 @@ Status: **have** = automated today · **todo** = needed · **optional** · **man
 
 | TP-ID | Intent | Suite | Primary requirement(s) | Status |
 |-------|--------|-------|------------------------|--------|
-| TP-U-01 | Core paths under `set -u` (suite assertions) | test_cli / curl suite | modular · interactive | **have** |
-| TP-U-03 | Additional nounset-safe path (suite) | test_cli | modular | **have** |
+| TP-U-01 | Core paths under `set -u` (suite assertions) | test_cli_surface / curl suite | modular · interactive | **have** |
+| TP-U-03 | Additional nounset-safe path (suite) | test_cli_surface | modular | **have** |
 | TP-U-04 | Pipe / external source does not silent-abort under nounset | test_online_curl_install | interactive · zero-arguments · L-SILENT-01 | **have** |
 | TP-U-05 | Related set -u defensive case | suite | modular | **have** |
-| TP-U-06 | TTY measured outside functions; `prompt_*` consume `TTY` | test_cli | interactive · script-coding | **have** |
+| TP-U-06 | TTY measured outside functions; `prompt_*` consume `TTY` | test_cli_surface | interactive · script-coding | **have** |
 
 ### TP-CSUM (automatic companion + pin)
 
@@ -74,7 +76,7 @@ Status: **have** = automated today · **todo** = needed · **optional** · **man
 | TP-CSUM-02 | Force self-update shows companion link + PASS | test_install_lifecycle | automatic-checksum | **have** |
 | TP-CSUM-03 | Bad `CHECKSUM` aborts; no binary left | test_install_lifecycle | automatic-checksum | **have** |
 | TP-CSUM-04 | Good `CHECKSUM` installs | test_install_lifecycle | automatic-checksum | **have** |
-| TP-CSUM-05 | Help/about must not list CHECKSUM as user command | test_cli | automatic-checksum · cli-interface | **have** |
+| TP-CSUM-05 | Help/about must not list CHECKSUM as user command | test_cli_surface | automatic-checksum · cli-interface | **have** |
 
 ### TP-LC (install lifecycle / Type O-P)
 
@@ -125,19 +127,36 @@ Status: **have** = automated today · **todo** = needed · **optional** · **man
 
 | TP-ID | Intent | Suite | Primary requirement(s) | Status |
 |-------|--------|-------|------------------------|--------|
-| TP-MENU-01 | Interactive zero-command, with or without `--debug`, opens the menu and does not self-install or start the payload | test_cli | default-interaction | **have** |
-| TP-MENU-02 | A pipe with no command installs or updates the CLI only and does not read | test_cli | default-interaction · zero-arguments | **have** |
-| TP-MENU-03 | An invalid choice reprints that layer via `out_error` and does not `out_die` | test_cli | default-interaction | **have** |
-| TP-MENU-04 | `menu` with no TTY dies and does not read | test_cli | default-interaction · cli-interface | **have** |
+| TP-MENU-01 | Interactive zero-command, with or without `--debug`, opens the menu and does not self-install or start the payload | test_menu | default-interaction | **have** |
+| TP-MENU-02 | A pipe with no command installs or updates the CLI only and does not read | test_menu | default-interaction · zero-arguments | **have** |
+| TP-MENU-03 | An invalid choice reprints that layer via `out_error` and does not `out_die` | test_menu | default-interaction | **have** |
+| TP-MENU-04 | `menu` with no TTY dies and does not read | test_menu | default-interaction · cli-interface | **have** |
 | TP-MENU-05 | `--springboot2` with no verb still runs line 2 on a TTY | test_domain | default-interaction · domain | **have** |
-| TP-LANG-01 | Language file round-trip: `de` is mode 0600, next human help heading is `Verwendung:`, and `0` on the language board does not write the file | test_cli | language | **have** |
+| TP-LANG-01 | Language file round-trip: `de` is mode 0600, next human help heading is `Verwendung:`, and `0` on the language board does not write the file | test_menu | language | **have** |
+
+### TP-UNAME (host line)
+
+| TP-ID | Intent | Suite | Primary requirement(s) | Status |
+|-------|--------|-------|------------------------|--------|
+| TP-UNAME-01 | The `uname` binary is called only inside `util_uname` | `tests/test_uname.sh` | script-coding | **have** |
+| TP-UNAME-02 | `--uname-s` selects the cache chain; the switch may follow the verb; `SPRINGBOOT3_CACHE_HOST` wins; `-m` is not replaced by an `-a` overlay | `tests/test_uname.sh` | script-coding · cli-storage | **have** |
+| TP-UNAME-03 | A missing or dash-leading WORD dies with `Next:`; `--json` makes that die `out_error` | `tests/test_uname.sh` | script-coding · cli-interface | **have** |
+| TP-UNAME-04 | Help names `--uname-s` and `--uname-a` and does not list `--uname-m`, `--uname-o`, or `--uname-r`. The WORD is not executed | `tests/test_uname.sh` | script-coding · cli-interface | **have** |
 
 ### TP-MOD (modular / prefix hygiene)
 
 | TP-ID | Intent | Suite | Primary requirement(s) | Status |
 |-------|--------|-------|------------------------|--------|
-| TP-MOD-01 | Prefix families `out_*`/`inst_*`/`app_*`/`util_*` helpers present on ship unit | `tests/test_cli.sh` | modular-function-design | **have** |
-| TP-MOD-02 | Ship unit must not cite `template-*` / `skill-*` as behavioral authority | `tests/test_cli.sh` | modular §2.3.1 | **have** |
+| TP-MOD-01 | Prefix families `out_*`/`inst_*`/`app_*`/`util_*` helpers present on ship unit | `tests/test_cli_surface.sh` | modular-function-design | **have** |
+| TP-MOD-02 | Ship unit must not cite `template-*` / `skill-*` as behavioral authority | `tests/test_cli_surface.sh` | modular §2.3.1 | **have** |
+
+### TP-ARS (who runs each command family)
+
+| TP-ID | Intent | Suite | Primary requirement(s) | Status |
+|-------|--------|-------|------------------------|--------|
+| TP-ARS-01 | The actor requirement table has only Actor, Role, and Subject | not yet in `tests/` | actor-role-subject | **todo** |
+| TP-ARS-02 | Help and install families are present, and Subject is None | not yet in `tests/` | actor-role-subject | **todo** |
+| TP-ARS-03 | No Approver column and no invented approver account | not yet in `tests/` | actor-role-subject | **todo** |
 
 ### Intentionally n/a
 

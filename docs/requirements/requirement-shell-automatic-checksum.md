@@ -43,7 +43,7 @@ This requirement is the **project Single Source of Truth** for **automatic compa
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli` |
 | **Shebang / runtime** | `#!/bin/bash` (SDKMAN requires bash) |
@@ -281,7 +281,7 @@ Compliance claiming seed-prefix inventory as Implemented is **false** until rena
 
 | TP family / ID | Suite | Status |
 |----------------|-------|--------|
-| **TP-CSUM-02–05** | `tests/test_cli.sh` + `tests/test_install_lifecycle.sh` | have (no TP-CSUM-01 row in this product) |
+| **TP-CSUM-02–05** | `tests/test_cli_surface.sh` + `tests/test_install_lifecycle.sh` | have (no TP-CSUM-01 row in this product) |
 
 **Suite map:** `tests/README.md` (TP labels in suite files).
 

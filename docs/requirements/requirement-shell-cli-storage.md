@@ -1,5 +1,5 @@
 **file**: docs/requirements/requirement-shell-cli-storage.md  
-**Status**: Active (Version 1.2.0)  
+**Status**: Active (Version 1.3.0)  
 **Area**: shell  
 **Key**: `requirement-shell-cli-storage`  
 **Philosophy**: CIAO / CIAO-Lite (Caution • Intentional • Anti-fragile • Over-engineered / Over-protect)
@@ -38,7 +38,7 @@ The preferred cache is **not** a ram-drive **project** tree (`/dev/shm/<project>
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli` |
 | **Shebang / runtime** | `#!/bin/bash` |
@@ -60,8 +60,8 @@ Home leaf (already per login): `cache-${APP_NAME}-$$`.
 | Host | Preferred | 1st fallback | 2nd fallback |
 |------|-----------|--------------|--------------|
 | Linux (and Termux, and any host that is not Git Bash or Mac) | `/dev/shm/cache/cache-${APP_NAME}-${login}-$$` | `/tmp/cache/cache-${APP_NAME}-${login}-$$` | `${HOME}/.cache/cache-${APP_NAME}-$$` |
-| Git Bash (`MSYSTEM`, or `uname -s` `MINGW*` / `MSYS*`) | `/tmp/cache/cache-${APP_NAME}-${login}-$$` | `${HOME}/AppData/Local/Temp/cache-${APP_NAME}-$$` | none |
-| Mac (`uname -s` `Darwin`) | `/tmp/cache/cache-${APP_NAME}-${login}-$$` | `${HOME}/Library/Caches/cache-${APP_NAME}-$$` | `${HOME}/cache/cache-${APP_NAME}-$$` |
+| Git Bash (`MSYSTEM`, or `util_uname -s` `MINGW*` / `MSYS*`) | `/tmp/cache/cache-${APP_NAME}-${login}-$$` | `${HOME}/AppData/Local/Temp/cache-${APP_NAME}-$$` | none |
+| Mac (`util_uname -s` `Darwin`) | `/tmp/cache/cache-${APP_NAME}-${login}-$$` | `${HOME}/Library/Caches/cache-${APP_NAME}-$$` | `${HOME}/cache/cache-${APP_NAME}-$$` |
 
 | Class | Helper |
 |-------|--------|
@@ -74,6 +74,8 @@ Live chosen **cache** root: `util_resolve_storage` (stdout).
 Live **persistence** root: `util_resolve_persistent_storage` (stdout; create-before-return).
 
 On Termux/Android, the chosen cache root (including `/tmp` and `/dev/shm`) **MAY** be **`noexec`**. Termux uses the **Linux** chain. Cache remains scratch **only**. **MUST NOT** exec a downloaded program from the cache folder.
+
+Host kind comes from `util_cache_host_kind`. `SPRINGBOOT3_CACHE_HOST=linux|gitbash|mac` wins before `util_uname`. Otherwise `MSYSTEM` means Git Bash. Otherwise the `-s` line comes from `util_uname`, so `--uname-s` selects the chain without a `PATH` file named `uname`. The `uname` binary is called only inside `util_uname`.
 
 **Silent fallback.** Choosing a later tier **MUST NOT** print a warning or an error. **MUST NOT** say that a fallback happened. An error is allowed only when **every** tier for this host failed to be created.
 
@@ -199,7 +201,7 @@ Git Bash omits the 2nd fallback line. Mac prints preferred under `/tmp/cache/`, 
 | **Call sites** | `app_main`, `app_about`, install staging via `TMPDIR` |
 | **Not used for** | Install `~/.local/bin`; domain `PROJECT_DIR`; the language leaf (inside persistence, not the cache) |
 | **Test hooks** | `SPRINGBOOT3_CACHE_HOST=linux\|gitbash\|mac` and `SPRINGBOOT3_CACHE_SKIP=preferred` (suite only; not operator config) |
-| **Tests** | `tests/test_cli.sh` — **TP-CLI-05** labels and fields; **TP-CLI-12** host chains, silent skip, mode 0700, persistence |
+| **Tests** | `tests/test_storage.sh` — **TP-CLI-05** labels and fields; **TP-CLI-12** host chains, silent skip, mode 0700, persistence. `tests/test_uname.sh` — **TP-UNAME-02** cache chain from `--uname-s` |
 
 #### Definition of done (storage)
 
@@ -284,7 +286,7 @@ When the product may run on Termux, Git Bash, Windows cmd, or the same class: **
 
 ---
 
-**Last Updated**: 2026-10-07  
+**Last Updated**: 2026-11-27  
 **Owner**: springboot-cli project maintainers  
 **Alignment**: Registry `docs/requirements/index.md`; CIAO (https://github.com/cloudgen/ciao); CIAO-Lite.
 
@@ -300,7 +302,8 @@ When the product may run on Termux, Git Bash, Windows cmd, or the same class: **
 
 | TP family / ID | Suite | Status |
 |----------------|-------|--------|
-| **TP-CLI-05** | `tests/test_cli.sh` | **have** — about JSON cache + persistence fields + human labels |
+| **TP-CLI-05** | `tests/test_storage.sh` | **have** — about JSON cache + persistence fields + human labels |
+| **TP-UNAME-02** | `tests/test_uname.sh` | **have** — `--uname-s` selects the cache chain; `SPRINGBOOT3_CACHE_HOST` wins |
 | **TP-CLI-12** | same | **have** — Linux preferred `/dev/shm/cache/cache-${APP_NAME}-${login}-$$`; 1st `/tmp/cache/...`; 2nd `${HOME}/.cache/cache-${APP_NAME}-$$`; Git Bash and Mac chains; silent skip of preferred; persistence `${HOME}/.local/${APP_NAME}`; live dir exists; leaf mode 0700; not `/dev/shm/${APP_NAME}-${login}` |
 
 **Suite map:** `tests/README.md` (TP labels in suite files).

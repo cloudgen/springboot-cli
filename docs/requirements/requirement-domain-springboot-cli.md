@@ -50,7 +50,7 @@ It owns product ops so agents do not treat shell lifecycle files alone as full-p
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli` |
 | **Shebang / runtime** | `#!/bin/bash` (SDKMAN requires bash) |

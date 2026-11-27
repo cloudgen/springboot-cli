@@ -1,5 +1,5 @@
 **file**: docs/requirements/requirement-shell-cli-interface.md  
-**Status**: Active (Version 1.2.0)  
+**Status**: Active (Version 1.3.0)  
 **Philosophy**: CIAO / CIAO-Lite (Caution • Intentional • Anti-fragile • Over-engineered)
 
 ## 1. Purpose
@@ -42,7 +42,7 @@ It defines a **Type 0–centric self-managed shell CLI** (install / update / uni
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli` |
 | **Shebang / runtime** | `#!/bin/bash` (SDKMAN requires bash) |
@@ -121,7 +121,7 @@ In JSON mode, help **MUST NOT** dump long human text; return a short structured 
 | **Primary executable** | `src/springboot-cli` (bash `#!/bin/bash`, single-file for `curl \| sh`) |
 | **Dispatcher** | `app_main` (always invoked at end of script: `app_main "$@"` — no `${0##*/}` / APP_NAME basename gate; required for `curl \| sh`) |
 | **Output SSOT** | `out_text` + wrappers (`out_info`, `out_success`, `out_warn`, `out_error`, `out_die`, `out_plain`, `out_json`, …) |
-| **Version SSOT** | `VERSION` default `2.0.0` (script header / config block: `VERSION="2.0.0"`) |
+| **Version SSOT** | `VERSION` default `2.1.0` (script header / config block: `VERSION="2.1.0"`) |
 | **Install paths** | Global: `GLOBAL_BIN` default `/usr/local/bin`; User: `USER_BIN` default `${HOME}/.local/bin` |
 | **Remote channel env (help surface)** | `REPO_USER` / `REPO_NAME` (defaults `cloudgen` / `springboot-cli`); `SCRIPT_REL` default `src/springboot-cli`; `SCRIPT_URL` composed default `https://raw.githubusercontent.com/${REPO_USER}/${REPO_NAME}/main/${SCRIPT_REL}` (literal product default: `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli`; override via env). `APP_NAME` stays the installed command name. **`help` / `about` MUST list these operator channel vars as designed — MUST NOT list `CHECKSUM`** (install-path runtime pin only; see `requirement-shell-automatic-checksum.md`) |
 | **Type 1 / Type 2 commands** | **None** on current surface — this tool is CLI lifecycle only |
@@ -160,6 +160,7 @@ In JSON mode, help **MUST NOT** dump long human text; return a short structured 
 | `--project-dir`, `--project-base`, `--base-path`, `--prefix`, `--port`, `--no-run` | Domain flags — `requirement-domain-springboot-cli.md`. `--project-dir` wins over base and prefix. `--port` is 1–65535 |
 | `--springboot2`, `--springboot3`, `--boot <2\|3>` | Domain line switch — `requirement-domain-springboot-cli.md`. Missing or unknown `--boot` value **MUST** `out_die` |
 | `--force-user`, `--force-root` | Privilege force flags as wired; **MUST** appear in `app_help` Options |
+| `--uname-s WORD`, `--uname-a WORD` | Test-purpose host overlays. Not operational verbs and not menu rows. The WORD is the next field. The last occurrence wins. A missing, empty, or dash-leading WORD **MUST** `out_die` and name the next field. `--json` noticed first makes that die JSON `out_error`. Parsed before storage so the cache kind sees `-s`. They do not set a domain payload flag or a line switch. With no verb they follow empty argv. Help lists them apart from operational verbs. Do not add `--uname-m`, `--uname-o`, or `--uname-r`. |
 | Unknown `--*` / `-*` | **MUST** `out_die` (not silently ignored) |
 
 #### Dual mention (CLI + topic-owner) — invocation samples
@@ -288,7 +289,7 @@ This requirement is satisfied for the springboot-cli shell CLI when all of the f
 
 ---
 
-**Last Updated**: 2026-10-07 (1.2.0 points `--port`, `--prefix`, `--project-base`, and `--base-path` at the domain file)  
+**Last Updated**: 2026-11-27 (1.3.0 adds test-purpose `--uname-s` and `--uname-a`. 1.2.0 points `--port`, `--prefix`, `--project-base`, and `--base-path` at the domain file)  
 **Owner**: springboot-cli project maintainers  
 **Alignment**: Registry `docs/requirements/index.md`; CIAO Principles 1, 2, 3, 5, 8, 14, 18 (https://github.com/cloudgen/ciao); CIAO-Lite (https://github.com/cloudgen/ciao-lite). R1–R6 Notes sync.
 
@@ -335,8 +336,10 @@ Type 0-only “no domain” claims are **not** sufficient product law for this s
 
 | TP family / ID | Suite | Status |
 |----------------|-------|--------|
-| **TP-CLI-01–07,11** | `tests/test_cli.sh` | have |
-| **TP-CSUM-05** | `tests/test_cli.sh` | have |
+| **TP-CLI-01–04,06,07,11** | `tests/test_cli_surface.sh` | have |
+| **TP-CLI-05** | `tests/test_storage.sh` | have |
+| **TP-CSUM-05** | `tests/test_cli_surface.sh` | have |
+| **TP-UNAME-03,04** | `tests/test_uname.sh` | have |
 
 **Suite map:** `tests/README.md` (TP labels in suite files).
 

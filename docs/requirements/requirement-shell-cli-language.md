@@ -1,5 +1,5 @@
 **file**: docs/requirements/requirement-shell-cli-language.md
-**Status**: Active (Version 1.0.0)
+**Status**: Active (Version 1.1.0)
 **Area**: shell
 **Key**: `requirement-shell-cli-language`
 **Philosophy**: CIAO **v2.10.2** / CIAO-Lite (Caution • Intentional • Anti-fragile • Over-engineered / Over-protect)
@@ -14,28 +14,28 @@ The ship unit writes this file. The sentences below are the copy `src/springboot
 
 ### 1.1 Human-facing
 
-**In one sentence:** Menu **5** chooses English, 简体中文, 繁體中文, Español, العربية, Français, Português, Русский, Deutsch, 日本語, 한국어, Nederlands, or Ελληνικά for the numbered menu, for `help`, and for `about`, and the next run opens in that language.
+**In one sentence:** Menu **7** chooses English, 简体中文, 繁體中文, Español, العربية, Français, Português, Русский, Deutsch, 日本語, 한국어, Nederlands, or Ελληνικά for the numbered menu, for `help`, and for `about`, and the next run opens in that language.
 
 | Box | Meaning | Example |
 |-----|---------|---------|
-| You / this login | Pick a language on the menu | `5`, then **52** |
+| You / this login | Pick a language on the menu | `7`, then **72** |
 | The other role | A script that must not wait | `springboot-cli install` |
 | Not this file | What the demo prints, and the version one-liner | Those stay English |
 
 | Includes | Excludes |
 |----------|----------|
-| Codes `en`, `zh-Hans`, `zh-Hant`, `es`, `ar`, `fr`, `pt`, `ru`, `de`, `ja`, `ko`, `nl`, `el`; rows **51–63**; menu copy; human `help` and human `about` | Translating command output, argv `version`, or JSON about fields |
+| Codes `en`, `zh-Hans`, `zh-Hant`, `es`, `ar`, `fr`, `pt`, `ru`, `de`, `ja`, `ko`, `nl`, `el`; rows **71–83**; menu copy; human `help` and human `about` | Translating command output, argv `version`, or JSON about fields |
 | File `${HOME}/.local/${APP_NAME}/language` | Putting that file in the cache folder |
 
 | Surface | What you open | What for |
 |---------|---------------|----------|
-| `springboot-cli` on a terminal | the menu | row **5** |
+| `springboot-cli` on a terminal | the menu | row **7** |
 | `${HOME}/.local/springboot-cli/language` | one-line file, mode 0600 | the saved code |
 
 | You do… | What it means | What you type |
 |---------|---------------|---------------|
-| Keep English | A missing file means English. You do not need to pick **51** first. | `springboot-cli` |
-| Switch language | The front board comes back in that language. The next run still uses it. | `5`, then `59` |
+| Keep English | A missing file means English. You do not need to pick **71** first. | `springboot-cli` |
+| Switch language | The front board comes back in that language. The next run still uses it. | `7`, then `79` |
 | Go back | **0**, an empty line, or EOF does not write the file. | `0` |
 | Read help | Headings and the sentence after each command follow the saved language. The command token stays Latin. | `springboot-cli help` |
 
@@ -47,21 +47,21 @@ The ship unit writes this file. The sentences below are the copy `src/springboot
 
 | Code | Name on the language board | Number | Default |
 |------|----------------------------|--------|---------|
-| `en` | English | **51** | yes |
-| `zh-Hans` | 简体中文 | **52** | no |
-| `zh-Hant` | 繁體中文 | **53** | no |
-| `es` | Español | **54** | no |
-| `ar` | العربية | **55** | no |
-| `fr` | Français | **56** | no |
-| `pt` | Português | **57** | no |
-| `ru` | Русский | **58** | no |
-| `de` | Deutsch | **59** | no |
-| `ja` | 日本語 | **60** | no |
-| `ko` | 한국어 | **61** | no |
-| `nl` | Nederlands | **62** | no |
-| `el` | Ελληνικά | **63** | no |
+| `en` | English | **71** | yes |
+| `zh-Hans` | 简体中文 | **72** | no |
+| `zh-Hant` | 繁體中文 | **73** | no |
+| `es` | Español | **74** | no |
+| `ar` | العربية | **75** | no |
+| `fr` | Français | **76** | no |
+| `pt` | Português | **77** | no |
+| `ru` | Русский | **78** | no |
+| `de` | Deutsch | **79** | no |
+| `ja` | 日本語 | **80** | no |
+| `ko` | 한국어 | **81** | no |
+| `nl` | Nederlands | **82** | no |
+| `el` | Ελληνικά | **83** | no |
 
-**MUST** accept only these thirteen codes in this version. Numbers **50** and **64** through **69** are reserved and are not printed. A pick of one of those reserved numbers warns, reprints this board, and does not write the file. Front **6** is not a row. **MUST NOT** add a fourteenth code without a new revision of this file.
+**MUST** accept only these thirteen codes in this version. Numbers **70** and **84** through **89** are reserved and are not printed. A pick of one of those reserved numbers warns, reprints this board, and does not write the file. Front **6** is self-management, not this board. **MUST NOT** add a fourteenth code without a new revision of this file.
 
 A missing file, an empty file, or a first line that is not one of these codes means English for this process. **MUST NOT** rewrite a file whose first line is not one of these codes.
 
@@ -78,7 +78,7 @@ The short names in the table above are the same words in every language. Each la
 
 ### 2.3 Menu numbers and typed names
 
-Front **5** opens `app_cmd_menu_language`. **51** through **63** save the codes in §2.1. Each is a valid leaf: an info line names the language, then the front board redisplays in that language. **0**, an empty line, or EOF is Back and does not write the file.
+Front **7** opens `app_cmd_menu_language`. **71** through **83** save the codes in §2.1. Each is a valid leaf: an info line names the language, then the front board redisplays in that language. **0**, an empty line, or EOF is Back and does not write the file.
 
 Typed `language`, `語言`, `语言`, `idioma`, `langue`, `Sprache`, `sprache`, `言語`, `언어`, `لغة`, `язык`, `taal`, and `γλώσσα` on the front board open it. `language` is not an argv verb.
 
@@ -86,21 +86,21 @@ The language board accepts:
 
 | Row | Typed tokens |
 |-----|----------------|
-| **51** | `english`, `en`, `English` |
-| **52** | `simplified-chinese`, `zh-hans`, `zh-Hans`, `简体中文` |
-| **53** | `traditional-chinese`, `zh-hant`, `zh-Hant`, `繁體中文` |
-| **54** | `spanish`, `es`, `Español`, `español` |
-| **55** | `arabic`, `ar`, `العربية` |
-| **56** | `french`, `fr`, `Français`, `français` |
-| **57** | `portuguese`, `pt`, `Português`, `português`, `portugues` |
-| **58** | `russian`, `ru`, `Русский`, `русский` |
-| **59** | `german`, `de`, `Deutsch`, `deutsch` |
-| **60** | `japanese`, `ja`, `日本語` |
-| **61** | `korean`, `ko`, `한국어` |
-| **62** | `dutch`, `nl`, `Nederlands`, `nederlands` |
-| **63** | `greek`, `el`, `Ελληνικά`, `ελληνικά` |
+| **71** | `english`, `en`, `English` |
+| **72** | `simplified-chinese`, `zh-hans`, `zh-Hans`, `简体中文` |
+| **73** | `traditional-chinese`, `zh-hant`, `zh-Hant`, `繁體中文` |
+| **74** | `spanish`, `es`, `Español`, `español` |
+| **75** | `arabic`, `ar`, `العربية` |
+| **76** | `french`, `fr`, `Français`, `français` |
+| **77** | `portuguese`, `pt`, `Português`, `português`, `portugues` |
+| **78** | `russian`, `ru`, `Русский`, `русский` |
+| **79** | `german`, `de`, `Deutsch`, `deutsch` |
+| **80** | `japanese`, `ja`, `日本語` |
+| **81** | `korean`, `ko`, `한국어` |
+| **82** | `dutch`, `nl`, `Nederlands`, `nederlands` |
+| **83** | `greek`, `el`, `Ελληνικά`, `ελληνικά` |
 
-The front board also accepts the displayed category short for rows **3**, **5**, and **8** in the language that is showing. Version tokens `Spring Boot 3.3.5` and `Spring Boot 2.7.18` stay those Latin tokens in every language. Leaf shorts on the self-management board stay the English verbs `install`, `version`, `about`, `version-check`, `self-update`, and `self-uninstall`.
+The front board also accepts the displayed category short for rows **3**, **6**, and **7** in the language that is showing. Version tokens `Spring Boot 3.3.5` and `Spring Boot 2.7.18` stay those Latin tokens in every language. Leaf shorts on the self-management board stay the English verbs `install`, `version`, `about`, `version-check`, `self-update`, and `self-uninstall`.
 
 ### 2.4 What follows the saved language
 
@@ -108,7 +108,7 @@ The front board also accepts the displayed category short for rows **3**, **5**,
 
 **MUST** follow `APP_LANG` on human `help` and human `about`: the heading, and the sentence after each command token. The command token, the flag, the path, and the environment name stay the Latin spelling (`install`, `--json`, `SCRIPT_URL`, `BOOT_LINE`, `--springboot2`).
 
-**Stays English in this version:** argv `version` (the one-liner from row **82** and from the `version` verb), operational command output, the demo program’s own logs, JSON about keys, JSON about values, and `out_die` lines that are not the menu unknown-choice line.
+**Stays English in this version:** argv `version` (the one-liner from row **62** and from the `version` verb), operational command output, the demo program’s own logs, JSON about keys, JSON about values, and `out_die` lines that are not the menu unknown-choice line.
 
 `app_menu_text` prints the chosen string on stdout. Its body **MUST NOT** call `read`. The caller passes the string to `out_*`. The operator sees `out_*`.
 
@@ -118,7 +118,7 @@ Shorts that stay Latin in every language: `Spring Boot 3.3.5`, `Spring Boot 2.7.
 
 #### Category shorts that change
 
-| Code | Row 3 | Row 5 | Row 8 |
+| Code | Row 3 | Row 7 | Row 6 |
 |------|-------|-------|-------|
 | `en` | Setup only | language | self-management |
 | `zh-Hans` | 仅安装 | 语言 | 自我管理 |
@@ -152,7 +152,7 @@ Shorts that stay Latin in every language: `Spring Boot 3.3.5`, `Spring Boot 2.7.
 | `nl` | Spring Boot 3.3.5 op Java 21 inrichten en starten | Spring Boot 2.7.18 op Java 8 inrichten en starten |
 | `el` | εγκατάσταση και εκτέλεση του Spring Boot 3.3.5 σε Java 21 | εγκατάσταση και εκτέλεση του Spring Boot 2.7.18 σε Java 8 |
 
-| Code | Row 3 | Row 5 | Row 8 |
+| Code | Row 3 | Row 7 | Row 6 |
 |------|-------|-------|-------|
 | `en` | write the project and do not start it | display language for this menu | payload install, version, update, and remove this CLI |
 | `zh-Hans` | 写出项目，不要启动 | 此菜单的显示语言 | 安装 Spring Boot 载荷、查看版本、更新并移除本 CLI |
@@ -184,7 +184,7 @@ Shorts that stay Latin in every language: `Spring Boot 3.3.5`, `Spring Boot 2.7.
 | `nl` | het Boot 3-project schrijven en niet starten | het Boot 2-project schrijven en niet starten |
 | `el` | γράψτε το έργο Boot 3 και μην το ξεκινήσετε | γράψτε το έργο Boot 2 και μην το ξεκινήσετε |
 
-| Code | 81 install | 82 version | 83 about |
+| Code | 61 install | 62 version | 63 about |
 |------|------------|------------|----------|
 | `en` | install the Spring Boot payload (default Boot 3.3.5) | show the local CLI version | show diagnostics |
 | `zh-Hans` | 安装 Spring Boot 载荷（默认 3.3.5） | 显示本机 CLI 版本 | 显示诊断信息 |
@@ -200,7 +200,7 @@ Shorts that stay Latin in every language: `Spring Boot 3.3.5`, `Spring Boot 2.7.
 | `nl` | Spring Boot-lading installeren (standaard Boot 3.3.5) | lokale CLI-versie tonen | diagnose tonen |
 | `el` | εγκατάσταση φορτίου Spring Boot (προεπιλογή Boot 3.3.5) | εμφάνιση της τοπικής έκδοσης CLI | εμφάνιση διάγνωσης |
 
-| Code | 84 version-check | 85 self-update | 86 self-uninstall |
+| Code | 64 version-check | 65 self-update | 66 self-uninstall |
 |------|------------------|----------------|-------------------|
 | `en` | compare local and remote CLI versions | update this CLI from the channel | remove this CLI |
 | `zh-Hans` | 比较本地与远程 CLI 版本 | 从通道更新本 CLI | 移除本 CLI |
@@ -394,14 +394,14 @@ The sentence after each command token:
 | `menu` | افتح القائمة المرقمة على طرفية. | 端末で番号付きメニューを開く。 | 터미널에서 번호 메뉴를 연다. | Ανοίγει το αριθμημένο μενού σε τερματικό. |
 | `main` | مثل menu. | menu と同じ。 | menu와 같다. | Ίδιο με το menu. |
 
-English `help` still prints `Usage:` and lists operational verbs apart from any test-purpose verb. This product has no test-purpose verb. The English menu sentence in `help` names front **5** and rows **51** through **63**.
+English `help` still prints `Usage:` and lists operational verbs apart from any test-purpose verb. Test-purpose switches are `--uname-s WORD` and `--uname-a WORD`. They are not verbs and not menu rows. The English menu sentence in `help` names front **6** (rows **81** through **66**) and front **7** (rows **71** through **83**).
 
 ### 2.6 Implementation Notes (this project)
 
 | Field | Value |
 |-------|--------|
 | Product | `springboot-cli` |
-| VERSION named here | `2.0.0`. This requirement's status stays 1.0.0. |
+| VERSION named here | `2.1.0`. This requirement's status is 1.1.0. |
 | Leaf | `${HOME}/.local/springboot-cli/language` |
 | Override | `SPRINGBOOT3_LANG` |
 | Runtime variable | `APP_LANG` |
@@ -422,7 +422,7 @@ When the program detects Termux, Git Bash, Windows Command Prompt, or the same c
 
 | MUST | MUST NOT |
 |------|----------|
-| Keep row **5** and this leaf for this login | Store the language file in a root-owned directory |
+| Keep row **7** and this leaf for this login | Store the language file in a root-owned directory |
 | Write the leaf as this login, mode **0600** | Wrap `sudo` to save the language |
 | Git Bash and Windows cmd: same file under that login’s home | Invoke Termux `pkg` to install a locale package |
 
@@ -440,10 +440,10 @@ When the program detects Termux, Git Bash, Windows Command Prompt, or the same c
 **Future AI assistants or maintainers MUST NOT**:
 
 1. Add a fourteenth language code without revising this file.
-2. Print **50** or **64–69**.
+2. Print **70** or **84–89**.
 3. Store the leaf under the cache root from `util_resolve_storage`.
 4. Translate argv `version`, JSON about fields, or the demo’s own logs in this version.
-5. Make row **82** print `about` in order to “translate diagnostics.”
+5. Make row **62** print `about` in order to “translate diagnostics.”
 6. Treat **0** on the language board as a save.
 7. Mark TP-LANG-01 have before a test round-trips the file.
 
@@ -457,7 +457,7 @@ When the program detects Termux, Git Bash, Windows Command Prompt, or the same c
 
 | TP family / ID | Intent | Suite | Status |
 |----------------|--------|-------|--------|
-| **TP-LANG-01** | Saving `de` writes `${HOME}/.local/springboot-cli/language` mode 0600, the next human help heading is `Verwendung:`, and **0** on the language board does not write the file | `tests/test_cli.sh` | **have** |
+| **TP-LANG-01** | Saving `de` by choosing **7** then **79** writes `${HOME}/.local/springboot-cli/language` mode 0600, the next human help heading is `Verwendung:`, and **0** on the language board does not write the file. Old row **71** does not write it. | `tests/test_menu.sh` | **have** |
 
 ## 6. Related artifacts (versioned surface only)
 
@@ -479,15 +479,15 @@ When the program detects Termux, Git Bash, Windows Command Prompt, or the same c
 
 **Human daily-life explanation:** The language board is its own chalkboard. A wrong number reprints that chalkboard. **0** walks back to the front board and does not save a language.
 
-**Daily-life example:** You open **5**, type **64**, and see the same thirteen languages again. You type **0** and the front board returns in the language you already had.
+**Daily-life example:** You open **7**, type **84**, and see the same thirteen languages again. You type **0** and the front board returns in the language you already had.
 
 ### Well-known menu
 
-**Definition:** A well-known menu reserves front **5**’s language block as a product extension of the shared card. The shared card itself is front **1 / 2 / 8 / 9** and self-management **81–87**. This product prints **51–63** under front **5** and does not print **87**.
+**Definition:** A well-known menu puts language on front **7**, rows **71** through **83**, and self-management on front **6**, rows **81** through **66**. **70** and **84** through **89** stay unprinted. **67** stays unprinted because this product has no `self-install` verb.
 
-**Human daily-life explanation:** The shared café numbers stay. The language room is an extra room this shop added, with its own numbers **51** through **63**.
+**Human daily-life explanation:** The shared café numbers stay. Room **7** is the language room, with numbers **71** through **83**. Room **6** is self-care.
 
-**Daily-life example:** **5** opens the language room. **59** saves German. **87** is not a dish in this shop.
+**Daily-life example:** **7** opens the language room. **79** saves German. **67** is not a dish in this shop.
 
 ### Menu language
 
@@ -495,14 +495,15 @@ When the program detects Termux, Git Bash, Windows Command Prompt, or the same c
 
 **Human daily-life explanation:** Menu language is the language of the chalkboard and of the printed usage card. The dishes keep their Latin names. The explanation beside each name changes.
 
-**Daily-life example:** You pick **60**. The next time you open the program, the board and `help` are in Japanese. `springboot-cli version` still prints the version line in the program’s usual English form.
+**Daily-life example:** You pick **80**. The next time you open the program, the board and `help` are in Japanese. `springboot-cli version` still prints the version line in the program’s usual English form.
 
 ## 7. Status history
 
 | Date | Status | Notes |
 |------|--------|-------|
-| 2026-10-07 | Active 1.0.0 | Thirteen codes **51–63**, language leaf, and copy tables. Ship unit does not implement them yet. |
+| 2026-11-27 | Active 1.1.0 | Shared card: front **7**, rows **71–83**. Reserved **70** and **84–89**. Self-management is front **6**, rows **61–66**, and is not this file’s copy. |
+| 2026-10-07 | Active 1.0.0 | Thirteen codes, language leaf, and copy tables. The row numbers in that note were the previous card. |
 
-**Last Updated**: 2026-10-07
+**Last Updated**: 2026-11-27
 **Owner**: springboot-cli project maintainers
 **Alignment**: Registry `docs/requirements/index.md`; **CIAO** (https://github.com/cloudgen/ciao); CIAO-Lite (https://github.com/cloudgen/ciao-lite).

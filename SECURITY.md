@@ -4,7 +4,8 @@
 
 | Version | Supported |
 |---------|-----------|
-| **2.0.0** (current) | Yes — report security issues against this release |
+| **2.1.0** (current) | Yes — report security issues against this release |
+| 2.0.0 | Superseded on this channel by 2.1.0. Menu numbers moved. Verbs stay |
 | 1.0.1 | Superseded. That release installed the command `springboot3`, and a pipe with no command started the demo |
 | 1.0.0 | Superseded on this channel by the move to `src/springboot-cli` |
 | 2.4.0 | Uncommitted draft line; not a published tag. Prefer current. |
@@ -15,7 +16,7 @@
 | 2.3.1 | Superseded; upgrade to current when possible |
 | 2.3.0 | Superseded; upgrade to current when possible |
 | 2.2.0 | Superseded; upgrade to current when possible |
-| 2.1.0 | Superseded; upgrade to current when possible |
+| 2.1.0 (previous numbering) | Superseded draft line from before the 2.0.0 channel reset. Prefer current |
 | 2.0.x | Superseded; upgrade to current when possible |
 | Older / unreleased | No public support matrix — prefer current when reporting |
 

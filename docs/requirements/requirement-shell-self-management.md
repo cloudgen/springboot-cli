@@ -44,7 +44,7 @@ It defines lifecycle capabilities and safety rules for this shell project’s se
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli` |
 | **Shebang / runtime** | `#!/bin/bash` (SDKMAN requires bash) |
@@ -154,7 +154,7 @@ Root may write global install path; non-root uses user path. Do not assume root 
 | **Uninstall** | `inst_self_uninstall` (bin resolve via `util_get_install_bin_path`; confirm / `confirm_required`; remove; optional PATH cleanup) |
 | **PATH ensure** | `path_add_shell` / `path_in_path` on user install |
 | **Privilege** | Type 0 only for self-management surface; no dedicated system user |
-| **Version SSOT** | `VERSION` default `2.0.0` in script config block (`VERSION="2.0.0"`) |
+| **Version SSOT** | `VERSION` default `2.1.0` in script config block (`VERSION="2.1.0"`) |
 
 #### Normative acceptance behaviors (this project)
 
@@ -301,7 +301,7 @@ Compliance claiming seed-prefix inventory as Implemented is **false** until rena
 | TP family / ID | Suite | Status |
 |----------------|-------|--------|
 | **TP-LC-04–08** | `tests/test_install_lifecycle.sh` | have |
-| **TP-CLI-11** | `tests/test_cli.sh` | have |
+| **TP-CLI-11** | `tests/test_cli_surface.sh` | have |
 
 **Suite map:** `tests/README.md` (TP labels in suite files).
 

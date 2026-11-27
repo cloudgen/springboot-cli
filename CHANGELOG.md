@@ -10,6 +10,21 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) 
 
 ---
 
+## [2.1.0] - 2026-11-27
+
+### Changed
+- The numbered menu uses the shared card. Front **6** is self-management (rows **61** through **66**). Front **7** is language (rows **71** through **83**). Front **8** is not a row. **67** is not printed, because this program has no `self-install` verb. Old numbers **5**, **8**, **51** through **63**, and **81** through **86** are not rows. A number that is not on the list reprints that list.
+- Host lines come from `util_uname`. `--uname-s WORD` and `--uname-a WORD` overlay the `-s` and `-a` lines for one run. They are test-purpose switches, not commands and not menu rows. The WORD is data. A missing, empty, or dash-leading WORD stops and names the next field.
+
+### Added
+- `./tests/run.sh <subject>` starts one subject: `cli-surface`, `storage`, `menu`, `domain`, `install-lifecycle`, `online-curl`, or `uname`.
+
+### Notes
+- Product version **2.1.0**. `VERSION="2.1.0"`. Verbs and flags stay. Companion digest regenerated.
+- Suite: PASS=373 FAIL=0 SKIP=1.
+
+---
+
 ## [2.0.0] - 2026-10-07
 
 ### Breaking

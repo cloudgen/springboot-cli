@@ -17,6 +17,7 @@ Durable failure modes. **Always re-check on product review.**
 | L-CLASS-01 | Software-dev workspace missing `requirement-class-software-dev.md` | Class law Active + registry row Area `class` | **closed** 2026-08-10 (specialize) |
 | L-DOMAIN-NAME-01 | Domain SSOT basename not `requirement-domain-*` | Registered as `requirement-domain-springboot-cli.md` | **closed** 2026-08-10 |
 | L-MOD-01 | Modular/prefix hygiene claimed without **TP-*** primary | **TP-MOD-01** / **TP-MOD-02** have in `tests/test_cli.sh` | **closed** 2026-08-10 (inherited suite) |
+| L-CARD-01 | Front **5** / **8** or language **51–63** treated as the live card, or `uname` called outside `util_uname` | Front **6** is self-management **61–66** (**67** unprinted). Front **7** is language **71–83**. **8** is not a row. `uname` runs only inside `util_uname`. One `run_test_*` per subject file | **closed** 2026-11-27 |
 | L-REVIEWS-01 | Public `reviews/` missing after specialize | Bootstrap living plans + matrix + lessons | **closed** 2026-08-10 |
 | L-TTY-01 | `prompt_*` / uninstall confirm re-test live `[ -t` inside functions (T1-SUBSHELL class) | Measure `[ -t` at script top; helpers consume `TTY`; **TP-U-06** · `requirement-shell-interactive-vs-noninteractive` | **closed** 2026-09-06 |
 | L-CODING-01 | Software-dev missing coding-style related REQ (portable lessons arrive raw) | Active `requirement-shell-script-coding` + class residual pointer | **closed** 2026-09-06 |

@@ -1,5 +1,5 @@
 **file**: docs/requirements/requirement-class-software-dev.md  
-**Status**: Active (Version 1.1.0 – springboot-cli class law + residual stack)  
+**Status**: Active (Version 1.2.0 – springboot-cli class law + residual stack)  
 **Area**: class  
 **Key**: `requirement-class-software-dev`  
 **Philosophy**: CIAO **v2.10.2** / CIAO-Lite (Caution • Intentional • Anti-fragile • Over-engineered / Over-protect)
@@ -24,7 +24,7 @@ This file is **class law + residual SSOT**, not a second copy of Type O-P lifecy
 
 | Includes | Excludes |
 |----------|----------|
-| Class membership, residual stack (bash CLI, test runner), honest “no dest approver / no dest fence” | Spring Boot pin tables (domain file), command catalog (CLI file) |
+| Class membership, residual stack (bash CLI, test runner), pointer to the light who-is-who file, honest “no dest fence” | Spring Boot pin tables (domain file), command catalog (CLI file), the who-is-who rows (actor file) |
 
 | Surface | What you open | What for |
 |---------|---------------|----------|
@@ -35,7 +35,8 @@ This file is **class law + residual SSOT**, not a second copy of Type O-P lifecy
 | You do… | What it means | What you type |
 |---------|---------------|---------------|
 | Classify | Agents must treat this tree as software-development law. Skipping this file is a class-gate fail. | Open `requirement-class-software-dev.md` and `index.md` |
-| Do not invent dest | This product has no approval drop-box or dest fence. | Do not add `requirement-actor-*` or dest-fence files unless an owner asks |
+| Who runs a command | The light who-is-who table names this login, the job, and subject None. | Open `requirement-actor-role-subject.md` |
+| Do not invent a drop-box | This product has no approval drop-box and no dest fence. | Do not add an approver column or a dest-fence file |
 
 ## 2. Core Rules (Mandatory)
 
@@ -110,7 +111,7 @@ This file is **class law + residual SSOT**, not a second copy of Type O-P lifecy
 | **Architectures supported** | any arch with bash + curl/wget + tools the script invokes |
 | **Git surface** | used (`origin` GitHub channel) |
 | **Ship unit / install** | yes — `src/springboot-cli` → user/global bin via **Type O-P online** install (`SCRIPT_URL`) |
-| **Product version SSOT** | `VERSION="2.0.0"` hard-assign in `src/springboot-cli` |
+| **Product version SSOT** | `VERSION="2.1.0"` hard-assign in `src/springboot-cli` |
 | **Channel / identity SSOT** | `APP_NAME`, `REPO_USER`, `REPO_NAME`, `SCRIPT_URL` in ship unit Config |
 | **Bootstrap origin** | Type 0 shell online-install family (selfmanaged lineage) specialized to **Type O-P** payload installer + Spring Boot domain |
 
@@ -136,7 +137,7 @@ This file is **class law + residual SSOT**, not a second copy of Type O-P lifecy
 | Shell coding-style related REQ (specialize-in home) | `requirement-shell-script-coding` | **Required** — without it, portable lessons arrive raw |
 | Spring Boot domain pins + pipeline | `requirement-domain-springboot-cli` | Payload content SSOT |
 | Type 1 sudoers elev tables | **intentionally absent** | Not product law |
-| Actor / role / subject / approver | **considered — no dest approver and no approval subject** | No dest drop-box; do not invent an approver |
+| Actor / role / subject | `requirement-actor-role-subject` | Light table (Actor, Role, Subject). No approval drop-box. This row points; it does not own the table |
 | Dest fence conditions | **considered — no dest fence conditions** | Review done; do not invent a dest fence |
 
 ---
@@ -209,6 +210,7 @@ This file is **class law + residual SSOT**, not a second copy of Type O-P lifecy
 | `requirement-domain-springboot-cli` | Spring Boot payload domain SSOT |
 | `requirement-shell-cli-default-interaction` | TTY menu and dual-mode matrix |
 | `requirement-shell-cli-language` | Menu language copy and language leaf |
+| `requirement-actor-role-subject` | Light who-is-who table. This file points; it does not own the rows |
 
 ## Design-time verification
 
@@ -219,6 +221,6 @@ This file is **class law + residual SSOT**, not a second copy of Type O-P lifecy
 
 ---
 
-**Last Updated**: 2026-10-07  
+**Last Updated**: 2026-11-01  
 **Owner**: springboot-cli project maintainers  
 **Alignment**: Registry `docs/requirements/index.md`; CIAO (https://github.com/cloudgen/ciao); CIAO-Lite.

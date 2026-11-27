@@ -84,14 +84,14 @@
 | Check | Path |
 |-------|------|
 | Suite entry | `./tests/run.sh` |
-| CLI | `tests/test_cli.sh` |
+| CLI | `tests/test_cli_surface.sh` |
 | Install lifecycle | `tests/test_install_lifecycle.sh` |
 | Online curl / silent class | `tests/test_online_curl_install.sh` |
 | Domain | `tests/test_domain.sh` |
 | TP map | `reviews/test-plan.md` |
 | RTM | `reviews/requirement-test-matrix.md` |
 
-**Last suite run (agent host):** 2026-09-06 help/dispatcher follow-up — **PASS=191 FAIL=0 SKIP=1**
+**Last suite run (agent host):** 2026-11-27 menu card / `util_uname` / subject scripts — **PASS=373 FAIL=0 SKIP=1**
 
 ---
 
@@ -100,7 +100,7 @@
 | Check | Path |
 |-------|------|
 | README install / Type O-P honesty | `README.md` |
-| Changelog vs `VERSION` | `CHANGELOG.md` vs `2.0.0` |
+| Changelog vs `VERSION` | `CHANGELOG.md` vs `2.1.0` |
 | SECURITY integrity / contact | `SECURITY.md` |
 | Companion digest present | `src/springboot-cli.sha256` |
 | Requirements registry honesty | `docs/requirements/index.md` |

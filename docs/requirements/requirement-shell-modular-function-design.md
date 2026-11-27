@@ -44,7 +44,7 @@ It defines modular function organization for a **monolithic yet modular** single
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli` |
 | **Shebang / runtime** | `#!/bin/bash` (SDKMAN requires bash) |
@@ -342,8 +342,8 @@ Compliance claiming seed-prefix inventory as Implemented is **false**. Live fami
 
 | Gate | Suite / gate | Status |
 |------|--------------|--------|
-| **TP-MOD-01** | `tests/test_cli.sh` — A-prefix families present on ship unit | **have** |
-| **TP-MOD-02** | `tests/test_cli.sh` — no `template-*` / `skill-*` as product behavioral authority | **have** |
+| **TP-MOD-01** | `tests/test_cli_surface.sh` — A-prefix families present on ship unit | **have** |
+| **TP-MOD-02** | `tests/test_cli_surface.sh` — no `template-*` / `skill-*` as product behavioral authority | **have** |
 | Behavior | full suite `tests/run.sh` | have (indirect) |
 
 **Suite map:** `tests/README.md` · product map: `reviews/test-plan.md`.

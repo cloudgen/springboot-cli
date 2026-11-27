@@ -42,7 +42,7 @@ This requirement is the **project Single Source of Truth** for springboot-cli as
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **Product class** | **Type O-P — payload online installer** |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | composed GitHub raw default |
@@ -107,7 +107,7 @@ This requirement is the **project Single Source of Truth** for springboot-cli as
 | **Handlers** | `setup` and `install` → `payload_install`; `uninstall` → `payload_uninstall`; `self-update`/`self-upgrade` → `inst_self_update`; `self-uninstall` → `inst_self_uninstall` |
 | **Empty argv** | Non-interactive, no line switch, no domain payload flag: ship ensure then exit. Interactive TTY with no line switch: menu (peer) |
 | **Payload pins** | `requirement-domain-springboot-cli.md` |
-| **Tests** | `tests/test_install_lifecycle.sh`, `test_domain.sh`, `test_cli.sh`, **`test_online_curl_install.sh`** (TP-CURL — real `curl \| bash` against local channel; silent-class ban) — must detect binary-only first pipe, silent 0-byte abort, and missing subcommands |
+| **Tests** | `tests/test_install_lifecycle.sh`, `test_domain.sh`, `test_cli_surface.sh`, **`test_online_curl_install.sh`** (TP-CURL — real `curl \| bash` against local channel; silent-class ban) — must detect binary-only first pipe, silent 0-byte abort, and missing subcommands |
 
 #### Invocation samples (this topic-owner)
 

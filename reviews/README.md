@@ -13,7 +13,7 @@ Public product review surface (peer of `tests/`). Git-tracked.
 
 **Product:** springboot-cli (bash Type O-P payload online installer + Spring Boot line switch: default 3.3.5, opt-in 2.7.18)  
 **Ship unit:** `src/springboot-cli` · companion `src/springboot-cli.sha256`  
-**Version SSOT:** `VERSION="2.0.0"` in ship unit Config  
+**Version SSOT:** `VERSION="2.1.0"` in ship unit Config  
 **Channel:** `SCRIPT_URL` → `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli`  
 **Bootstrap lineage:** specialized from **springboot2** (A→B); architecture Type O-P inherited; domain pins retargeted  
 **Install mode:** **Type O-P online** (`curl | bash` places the CLI only; `setup` is the payload) — not local-only  

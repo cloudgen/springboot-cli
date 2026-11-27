@@ -1,5 +1,5 @@
 **file**: docs/requirements/requirement-shell-cli-zero-arguments.md  
-**Status**: Active (Version 1.4.1)  
+**Status**: Active (Version 1.5.0)  
 **Philosophy**: CIAO / CIAO-Lite (Caution • Intentional • Anti-fragile • Over-engineered)
 
 > ### Payload installer law (read first — this product)
@@ -79,7 +79,7 @@ Empty argv detect cases:
 | Field | Live value (ship unit `src/springboot-cli`) |
 |-------|----------------------------------------|
 | **APP_NAME** | `springboot-cli` |
-| **VERSION** | `2.0.0` |
+| **VERSION** | `2.1.0` |
 | **REPO_USER** / **REPO_NAME** | `cloudgen` / `springboot-cli` |
 | **SCRIPT_URL** | `https://raw.githubusercontent.com/cloudgen/springboot-cli/main/src/springboot-cli` |
 | **Shebang / runtime** | `#!/bin/bash` (SDKMAN requires bash) |
@@ -113,6 +113,7 @@ Live scalars are owned by the ship unit Config block. Requirement **cores** stay
 2. When **argv is empty** and the run is **non-interactive**, there is no line switch and no domain payload flag, and the tool is **installed**, `app_main` **MUST** apply **ship-unit auto-upgrade** when remote is newer or force policy requires (reuse `inst_self_update` / `inst_perform_install` primitives), then **exit**. **MUST NOT** dump help. **MUST NOT** enter the payload.  
 2a. When **argv is empty** and the run is an **interactive TTY** with no line switch and no domain payload flag, `app_main` **MUST** open the numbered menu in `requirement-shell-cli-default-interaction.md` and **MUST NOT** auto-run the payload. A second such run is the menu again.  
 2b. A line switch or a domain payload flag with no positional verb **MUST** run that payload path, including on a TTY. That invocation is not the menu. The silent Config default `BOOT_LINE` of `3` is not a line switch.  
+2c. `--uname-s` and `--uname-a` are test-purpose switches. They are not a verb, not a line switch, and not a domain payload flag. With no verb they follow this empty-argv split: a TTY opens the menu, and a pipe or `--quiet` installs or updates the CLI only. `--json` with no verb stays the non-interactive path. They are parsed before storage. Missing, empty, or dash-leading WORD dies before storage, and `--json` noticed first makes that die JSON.  
 3. Explicit `springboot-cli help` remains the only full-usage path for help text.  
 4. Bootstrap **MUST** always call `app_main "$@"` so pipe one-liners reach this contract (no `${0##*/}` product-name gate).  
 5. SDKMAN, Java, Maven, and the demo **MUST** wait for `setup` (alias `install`) or for `run`, a line switch, or a domain payload flag. A bare pipe **MUST NOT** do that work.  
@@ -191,7 +192,7 @@ Live scalars are owned by the ship unit Config block. Requirement **cores** stay
 | **Output SSOT** | `out_success` / `out_info` / `out_json` / errors via `out_*` |
 | **Channel** | `SCRIPT_URL` (compose from `REPO_USER` / `REPO_NAME` / `APP_NAME`) for download path inside install |
 | **Live status** | Implemented in `app_main`. A bare non-interactive empty argv installs or updates the CLI and exits. An interactive TTY opens the numbered menu. |
-| **Tests** | `tests/test_cli.sh`; `tests/test_install_lifecycle.sh`; `tests/test_online_curl_install.sh`; map `tests/README.md` |
+| **Tests** | `tests/test_cli_surface.sh`; `tests/test_install_lifecycle.sh`; `tests/test_online_curl_install.sh`; map `tests/README.md` |
 
 #### Dispatcher algorithm (normative sketch — Type O-P target)
 
@@ -309,7 +310,7 @@ This requirement is satisfied when all of the following hold:
 | `docs/requirements/requirement-domain-springboot-cli.md` | Payload pipeline |
 | `src/springboot-cli` | Implementation (`app_main`, `inst_*`, domain helpers) |
 | `tests/README.md` | TP-CURP-* map |
-| `tests/test_cli.sh`, `tests/test_install_lifecycle.sh`, `tests/test_online_curl_install.sh` | Regression coverage |
+| `tests/test_cli_surface.sh`, `tests/test_menu.sh`, `tests/test_uname.sh`, `tests/test_install_lifecycle.sh`, `tests/test_online_curl_install.sh` | Regression coverage. `./tests/run.sh <subject>` starts one subject |
 
 ---
 
@@ -323,6 +324,7 @@ This requirement is satisfied when all of the following hold:
 | 2026-07-20 | v1.3.0: **Type O-P payload installer** law; combined ensure; first pipe must not exit binary-only; non-interactive upgrade; loud one-liner; live Gap honesty | Grok (owner request) |
 | 2026-10-07 | v1.4.0: Dual-mode matrix. Non-interactive empty argv stays combined ensure. Interactive TTY with no line switch opens the numbered menu and does not auto-run the payload. Live ship unit still payload-ensures on a TTY (gap). | Grok (owner confirm) |
 | 2026-10-07 | v1.4.1: The TTY gap is closed. `./springboot-cli` opens the numbered menu on an interactive empty argv and keeps combined ensure on a pipe. | Grok (owner request) |
+| 2026-11-27 | v1.5.0: `--uname-s` and `--uname-a` with no verb follow empty argv. A missing WORD dies before storage. `--json` noticed first makes that die JSON. | Grok (owner request) |
 
 ### Empty argv specialization (springboot-cli — Type O-P payload installer)
 
@@ -342,13 +344,13 @@ Portable Type O-S matrices are **not** full product law for springboot-cli.
 
 | TP family / ID | Suite | Status |
 |----------------|-------|--------|
-| **TP-CLI-09** | `tests/test_cli.sh` | have |
+| **TP-CLI-09** | `tests/test_cli_surface.sh` | have |
 | **TP-LC-01** | `tests/test_install_lifecycle.sh` | have |
 | **TP-CURL-01–08** | `tests/test_online_curl_install.sh` | have |
 | **TP-CURL-09** | `tests/test_online_curl_install.sh` | optional |
-| **TP-U-*** | `tests/test_cli.sh` + curl suite | have |
+| **TP-U-*** | `tests/test_cli_surface.sh` + curl suite | have |
 | **TP-DOM-*** (Type O-P) | `tests/test_domain.sh` | have |
-| **TP-MENU-02** | `tests/test_cli.sh` | have |
+| **TP-MENU-02** | `tests/test_menu.sh` | have |
 
 **Suite map:** `tests/README.md` (TP labels in suite files).
 

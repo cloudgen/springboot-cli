@@ -1,22 +1,14 @@
 # =============================================================================
-# tests/test_cli.sh — Type 0 CLI surface (no network install required)
+# tests/test_cli_surface.sh — CLI surface, output, and coding checks
 # =============================================================================
-# Design-time: declare TP-CLI / TP-U / TP-CSUM-05 when specializing:
-#   requirement-shell-cli-interface
-#   requirement-shell-output-requirements
-#   requirement-shell-cli-storage
-#   requirement-shell-cli-zero-arguments (TP-CLI-09, TP-U)
-#   requirement-shell-self-management (TP-CLI-11)
-#   requirement-shell-automatic-checksum (TP-CSUM-05)
-#   requirement-shell-interactive-vs-noninteractive
-# Status map: reviews/test-plan.md · matrix: reviews/requirement-test-matrix.md
-# Modular: TP-MOD-01/02 · requirement-shell-modular-function-design
-# Coding: TP-U-06 · requirement-shell-script-coding · requirement-shell-interactive-vs-noninteractive
+# One subject. The runner starts it alone: ./tests/run.sh cli-surface
+# Keeps TP-CLI, TP-U, TP-CSUM-05, and TP-MOD asserts from the former test_cli.sh.
+# Status map: reviews/test-plan.md
 # =============================================================================
 
 . "${TESTS_ROOT}/helpers.sh"
 
-run_test_cli() {
+run_test_cli_surface() {
     t_header "CLI surface"
 
     require_cmd sh
@@ -121,112 +113,6 @@ run_test_cli() {
     assert_contains "TP-CLI-05 about cache_fallback_2" "$_out" '"cache_fallback_2"'
     assert_contains "TP-CLI-05 about persistence_storage" "$_out" '"persistence_storage"'
     assert_contains "TP-CLI-05 about storage app name" "$_out" "${APP_NAME}"
-
-    # --- per-process cache folder + persistence (STORAGE_DIR is not an override) ---
-    ci_isolated_env
-    _login=$(id -un 2>/dev/null || echo unknown)
-    _out=$(
-        HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-        bash "${SCRIPT}" --json about 2>/dev/null
-    )
-    _ec=$?
-    assert_eq "TP-CLI-05 about isolated HOME" 0 "$_ec"
-    assert_contains "TP-CLI-12 isolated about has app in cache" "$_out" "${APP_NAME}"
-    _pref=$(printf '%s' "$_out" | sed -n 's/.*"cache_preferred":"\([^"]*\)".*/\1/p' | head -n1)
-    _pid="${_pref##*-}"
-    assert_eq "TP-CLI-12 cache_preferred is shm login process leaf" \
-        "/dev/shm/cache/cache-${APP_NAME}-${_login}-${_pid}" "${_pref}"
-    _fb=$(printf '%s' "$_out" | sed -n 's/.*"cache_fallback":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 cache_fallback 1st" "/tmp/cache/cache-${APP_NAME}-${_login}-${_pid}" "${_fb}"
-    _fb2=$(printf '%s' "$_out" | sed -n 's/.*"cache_fallback_2":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 cache_fallback 2nd" "${CI_HOME}/.cache/cache-${APP_NAME}-${_pid}" "${_fb2}"
-    _eff=$(printf '%s' "$_out" | sed -n 's/.*"effective_storage":"\([^"]*\)".*/\1/p' | head -n1)
-    _used=$(printf '%s' "$_out" | sed -n 's/.*"cache_used":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 cache_used matches effective" "${_eff}" "${_used}"
-    assert_eq "TP-CLI-05 storage_dir is 1st fallback" "${_fb}" \
-        "$(printf '%s' "$_out" | sed -n 's/.*"storage_dir":"\([^"]*\)".*/\1/p' | head -n1)"
-    if [ -n "${_eff}" ] && [ -d "${_eff}" ]; then
-        t_pass "TP-CLI-12 effective cache directory exists"
-    else
-        t_fail "TP-CLI-12 effective cache missing: '${_eff:-empty}'"
-    fi
-    case "${_eff}" in
-        "/dev/shm/${APP_NAME}"|"/dev/shm/${APP_NAME}-${_login}")
-            t_fail "TP-CLI-12 effective cache must not be ram-drive project shape: '${_eff}'" ;;
-        *) t_pass "TP-CLI-12 effective cache is not a ram-drive project shape" ;;
-    esac
-    case "${_eff}" in
-        *"${_login}"*|*unknown*) t_pass "TP-CLI-05 effective_storage user segment" ;;
-        *) t_fail "effective_storage missing user segment for '${_login}': $(_trunc "$_out")" ;;
-    esac
-    _custom="${CI_HOME}/custom-storage-root"
-    _out=$(
-        HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" STORAGE_DIR="${_custom}" \
-        bash "${SCRIPT}" --json about 2>/dev/null
-    )
-    _ec=$?
-    assert_eq "TP-CLI-05 STORAGE_DIR is not an override exit" 0 "$_ec"
-    assert_not_contains "TP-CLI-05 storage_dir ignores STORAGE_DIR" "$_out" "custom-storage-root"
-    _mode=$(stat -c '%a' "${_eff}" 2>/dev/null || stat -f '%OLp' "${_eff}" 2>/dev/null || echo "")
-    assert_eq "TP-CLI-12 effective cache mode 0700" "700" "${_mode}"
-    _hum_l=$(
-        HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-        bash "${SCRIPT}" about 2>/dev/null
-    )
-    assert_contains "TP-CLI-12 linux about used" "${_hum_l}" "Cache folder used:"
-    assert_contains "TP-CLI-12 linux about preferred path" "${_hum_l}" "/dev/shm/cache/cache-${APP_NAME}-${_login}-"
-    assert_contains "TP-CLI-12 linux about 2nd path" "${_hum_l}" "/.cache/cache-${APP_NAME}-"
-    assert_contains "TP-CLI-05 human Cache folder preferred" "${_hum_l}" "Cache folder (preferred):"
-    assert_contains "TP-CLI-05 human Cache folder 1st fallback" "${_hum_l}" "Cache folder (1st fallback):"
-    assert_contains "TP-CLI-05 human Cache folder 2nd fallback" "${_hum_l}" "Cache folder (2nd fallback):"
-    assert_contains "TP-CLI-05 human Persistence storage" "${_hum_l}" "Persistence storage:"
-    assert_not_contains "TP-CLI-05 no Storage (effective) label" "${_hum_l}" "Storage (effective)"
-    assert_not_contains "TP-CLI-05 no Cache fall label" "${_hum_l}" "Cache fall."
-    _errf="${CI_HOME}/cache-skip-err.txt"
-    _out=$(
-        HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" SPRINGBOOT3_CACHE_SKIP=preferred \
-        bash "${SCRIPT}" --json about 2>"${_errf}"
-    )
-    _err=$(cat "${_errf}" 2>/dev/null || true)
-    assert_not_contains "TP-CLI-12 silent cache fallback" "${_err}" "fallback"
-    assert_not_contains "TP-CLI-12 silent cache fallback error" "${_err}" "Cannot create cache"
-    _skip_eff=$(printf '%s' "$_out" | sed -n 's/.*"effective_storage":"\([^"]*\)".*/\1/p' | head -n1)
-    _skip_fb=$(printf '%s' "$_out" | sed -n 's/.*"cache_fallback":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 skipped preferred uses 1st fallback" "${_skip_fb}" "${_skip_eff}"
-    _gb=$(HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" SPRINGBOOT3_CACHE_HOST=gitbash bash "${SCRIPT}" --json about 2>/dev/null)
-    _gb_pref=$(printf '%s' "$_gb" | sed -n 's/.*"cache_preferred":"\([^"]*\)".*/\1/p' | head -n1)
-    _gb_pid="${_gb_pref##*-}"
-    assert_eq "TP-CLI-12 gitbash preferred" "/tmp/cache/cache-${APP_NAME}-${_login}-${_gb_pid}" "${_gb_pref}"
-    _gb_fb=$(printf '%s' "$_gb" | sed -n 's/.*"cache_fallback":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 gitbash 1st fallback" "${CI_HOME}/AppData/Local/Temp/cache-${APP_NAME}-${_gb_pid}" "${_gb_fb}"
-    _gb_fb2=$(printf '%s' "$_gb" | sed -n 's/.*"cache_fallback_2":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 gitbash no 2nd fallback" "" "${_gb_fb2}"
-    _mac=$(HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" SPRINGBOOT3_CACHE_HOST=mac bash "${SCRIPT}" --json about 2>/dev/null)
-    _mac_pref=$(printf '%s' "$_mac" | sed -n 's/.*"cache_preferred":"\([^"]*\)".*/\1/p' | head -n1)
-    _mac_pid="${_mac_pref##*-}"
-    assert_eq "TP-CLI-12 mac preferred" "/tmp/cache/cache-${APP_NAME}-${_login}-${_mac_pid}" "${_mac_pref}"
-    _mac_fb=$(printf '%s' "$_mac" | sed -n 's/.*"cache_fallback":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 mac 1st fallback" "${CI_HOME}/Library/Caches/cache-${APP_NAME}-${_mac_pid}" "${_mac_fb}"
-    _mac_fb2=$(printf '%s' "$_mac" | sed -n 's/.*"cache_fallback_2":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 mac 2nd fallback" "${CI_HOME}/cache/cache-${APP_NAME}-${_mac_pid}" "${_mac_fb2}"
-    _hum_gb=$(HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" SPRINGBOOT3_CACHE_HOST=gitbash bash "${SCRIPT}" about 2>/dev/null)
-    assert_contains "TP-CLI-12 gitbash about 1st" "${_hum_gb}" "AppData/Local/Temp/cache-${APP_NAME}-"
-    assert_not_contains "TP-CLI-12 gitbash about omits 2nd" "${_hum_gb}" "Cache folder (2nd fallback)"
-    _hum_mac=$(HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" SPRINGBOOT3_CACHE_HOST=mac bash "${SCRIPT}" about 2>/dev/null)
-    assert_contains "TP-CLI-12 mac about 1st" "${_hum_mac}" "Library/Caches/cache-${APP_NAME}-"
-    assert_contains "TP-CLI-12 mac about 2nd path" "${_hum_mac}" "Cache folder (2nd fallback): ${CI_HOME}/cache/cache-${APP_NAME}-"
-    _persist=$(printf '%s' "$_gb" | sed -n 's/.*"persistence_storage":"\([^"]*\)".*/\1/p' | head -n1)
-    assert_eq "TP-CLI-12 persistence_storage path" "${CI_HOME}/.local/${APP_NAME}" "${_persist}"
-    if [ -d "${_persist}" ]; then
-        t_pass "TP-CLI-12 persistence storage directory exists"
-    else
-        t_fail "TP-CLI-12 persistence storage missing: '${_persist:-empty}'"
-    fi
-    case "${_persist}" in
-        */.local/bin|*/.local/bin/) t_fail "TP-CLI-12 persistence must not be USER_BIN: '${_persist}'" ;;
-        *) t_pass "TP-CLI-12 persistence is not the install bin directory" ;;
-    esac
-    ci_cleanup_env
 
     # --- unknown command (out_die → exit 1; JSON type "out_error") ---
     _err=$(bash "${SCRIPT}" no-such-command 2>&1 >/dev/null)
@@ -419,118 +305,4 @@ EOF
     else
         t_fail "TP-U-06 prompt_yes_no does not consume TTY"
     fi
-
-    # --- TP-MENU-01: TTY with no command opens the menu and does not start the payload ---
-    ci_isolated_env
-    _errf="${CI_HOME}/menu-01-err.txt"
-    _out=$(
-        printf '9\n' | env -u SPRINGBOOT3_LANG TTY=1 HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-            bash "${SCRIPT}" 2>"${_errf}"
-    )
-    _ec=$?
-    assert_eq "TP-MENU-01 menu exit 0" 0 "$_ec"
-    assert_contains "TP-MENU-01 header" "$_out" "**${APP_NAME}**(*${PRODUCT_VERSION}*)"
-    assert_contains "TP-MENU-01 setup row" "$_out" "Setup only"
-    assert_contains "TP-MENU-01 choose prompt" "$_out" "Choose a number, or type the command name:"
-    assert_contains "TP-MENU-01 exit row" "$_out" "9. Exit"
-    assert_not_contains "TP-MENU-01 does not start the payload" "$_out" "Starting Spring Boot"
-    assert_file_missing "TP-MENU-01 no project directory" "${CI_HOME}/springboot-${APP_NAME}"
-    assert_file_missing "TP-MENU-01 no CLI binary" "${CI_USER_BIN}/${APP_NAME}"
-
-    # --- TP-MENU-01: same board when the only flag is --debug ---
-    _errf="${CI_HOME}/menu-01d-err.txt"
-    _out=$(
-        printf '9\n' | env -u SPRINGBOOT3_LANG TTY=1 HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-            bash "${SCRIPT}" --debug 2>"${_errf}"
-    )
-    _ec=$?
-    _err=$(cat "${_errf}" 2>/dev/null || true)
-    assert_eq "TP-MENU-01 --debug menu exit 0" 0 "$_ec"
-    assert_contains "TP-MENU-01 --debug header" "$_out" "**${APP_NAME}**(*${PRODUCT_VERSION}*)"
-    assert_contains "TP-MENU-01 --debug choose prompt" "$_out" "Choose a number, or type the command name:"
-    assert_not_contains "TP-MENU-01 --debug is not self-install" "${_out}${_err}" "Starting installation"
-    assert_not_contains "TP-MENU-01 --debug does not start the payload" "${_out}${_err}" "Starting Spring Boot"
-    assert_file_missing "TP-MENU-01 --debug no CLI binary" "${CI_USER_BIN}/${APP_NAME}"
-    ci_cleanup_env
-
-    # --- TP-MENU-02: a pipe with no command does not draw the menu ---
-    ci_isolated_env
-    _errf="${CI_HOME}/menu-02-err.txt"
-    _out=$(
-        HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-            SCRIPT_URL="http://127.0.0.1:1/${APP_NAME}-unreachable" \
-            timeout 25 bash "${SCRIPT}" </dev/null 2>"${_errf}"
-    )
-    _ec=$?
-    _err=$(cat "${_errf}" 2>/dev/null || true)
-    if [ "$_ec" -eq 124 ]; then
-        t_fail "TP-MENU-02 pipe hung"
-    elif [ "$_ec" -ne 0 ]; then
-        t_pass "TP-MENU-02 pipe ensure fails loud"
-    else
-        t_fail "TP-MENU-02 pipe expected non-zero, got 0"
-    fi
-    assert_not_contains "TP-MENU-02 pipe does not draw the menu" "${_out}${_err}" "Choose a number"
-    assert_not_contains "TP-MENU-02 pipe is not the menu die" "${_out}${_err}" "menu requires a terminal"
-    ci_cleanup_env
-
-    # --- TP-MENU-03: invalid choice reprints the layer and does not die ---
-    ci_isolated_env
-    _errf="${CI_HOME}/menu-03-err.txt"
-    _out=$(
-        printf '4\n9\n' | env -u SPRINGBOOT3_LANG TTY=1 HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-            bash "${SCRIPT}" 2>"${_errf}"
-    )
-    _ec=$?
-    _err=$(cat "${_errf}" 2>/dev/null || true)
-    assert_eq "TP-MENU-03 invalid choice exit 0" 0 "$_ec"
-    assert_contains "TP-MENU-03 names the token" "${_err}" "'4' is not on this board"
-    _hits=$(printf '%s\n' "$_out" | grep -c 'Spring Boot 3.3.5' || true)
-    if [ "${_hits}" -ge 2 ]; then
-        t_pass "TP-MENU-03 reprints the front board"
-    else
-        t_fail "TP-MENU-03 expected the front board twice, saw ${_hits}"
-    fi
-    ci_cleanup_env
-
-    # --- TP-MENU-04: menu with no TTY dies and does not read ---
-    ci_isolated_env
-    _errf="${CI_HOME}/menu-04-err.txt"
-    _out=$(
-        HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-            timeout 5 bash "${SCRIPT}" menu </dev/null >"${CI_HOME}/menu-04-out.txt" 2>"${_errf}"
-    )
-    _ec=$?
-    _out=$(cat "${CI_HOME}/menu-04-out.txt" 2>/dev/null || true)
-    _err=$(cat "${_errf}" 2>/dev/null || true)
-    if [ "$_ec" -eq 124 ]; then
-        t_fail "TP-MENU-04 menu without a TTY hung on read"
-    else
-        assert_eq "TP-MENU-04 menu without a TTY exit 1" 1 "$_ec"
-    fi
-    assert_contains "TP-MENU-04 names menu" "${_err}" "menu requires a terminal"
-    assert_not_contains "TP-MENU-04 does not draw" "${_out}${_err}" "Choose a number"
-    ci_cleanup_env
-
-    # --- TP-LANG-01: language leaf round-trip ---
-    ci_isolated_env
-    _leaf="${CI_HOME}/.local/${APP_NAME}/language"
-    _out=$(
-        printf '5\n0\n9\n' | env -u SPRINGBOOT3_LANG TTY=1 HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-            bash "${SCRIPT}" >/dev/null
-    )
-    assert_file_missing "TP-LANG-01 back does not write the language file" "${_leaf}"
-    _out=$(
-        printf '5\n59\n9\n' | env -u SPRINGBOOT3_LANG TTY=1 HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" \
-            bash "${SCRIPT}" 2>/dev/null
-    )
-    _ec=$?
-    assert_eq "TP-LANG-01 save de exit 0" 0 "$_ec"
-    assert_file_exists "TP-LANG-01 language file exists" "${_leaf}"
-    assert_eq "TP-LANG-01 language file is de" "de" "$(head -n 1 "${_leaf}" | tr -d '\r')"
-    _mode=$(stat -c '%a' "${_leaf}" 2>/dev/null || stat -f '%OLp' "${_leaf}" 2>/dev/null || echo "")
-    assert_eq "TP-LANG-01 language file mode 0600" "600" "${_mode}"
-    _help=$(env -u SPRINGBOOT3_LANG HOME="${CI_HOME}" USER_BIN="${CI_USER_BIN}" bash "${SCRIPT}" help 2>/dev/null)
-    assert_contains "TP-LANG-01 German help heading" "${_help}" "Verwendung:"
-    ci_cleanup_env
 }

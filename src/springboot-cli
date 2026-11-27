@@ -66,8 +66,8 @@ APP_NAME="springboot-cli"
 : "${SHORT_DESCRIPTION:=${APP_DESC}}"
 : "${DESCRIPTION:=Spring Boot CLI. A pipe with no command installs this program only. setup installs SDKMAN, Java, Maven, and the demo. run starts it. Default line is Spring Boot 3.3.5. --springboot2 selects Spring Boot 2.7.18.}"
 # Product version SSOT (semver). Extractors use: grep '^VERSION="'
-VERSION="2.0.0"
-: "${VERSION:=2.0.0}"
+VERSION="2.1.0"
+: "${VERSION:=2.1.0}"
 
 # Runtime flags (safe defaults)
 : "${QUIET:=0}"
@@ -2034,6 +2034,47 @@ util_backup() {
 }
 
 # =============================================================================
+# util_uname() - Host line for cache kind and tests
+# =============================================================================
+#
+# GENERAL PURPOSE:
+# Flags are -s, -a, -m, -o, -r, or none. --uname-s and --uname-a inject
+# the -s and -a lines for tests. -m, -o, -r, and a bare call always run
+# the real uname. The injected line is data: this function does not eval
+# it, pass it to sh -c, or splice it into a command string.
+#
+# ALIGNMENT: requirement-shell-script-coding.md
+# Last updated: 2026-11-27
+# =============================================================================
+util_uname() {
+    _uu_flag="${1:-}"
+    case "${_uu_flag}" in
+        -s)
+            if [ -n "${UNAME_S_OVERLAY+x}" ]; then
+                printf '%s\n' "${UNAME_S_OVERLAY}"
+                unset _uu_flag
+                return 0
+            fi
+            ;;
+        -a)
+            if [ -n "${UNAME_A_OVERLAY+x}" ]; then
+                printf '%s\n' "${UNAME_A_OVERLAY}"
+                unset _uu_flag
+                return 0
+            fi
+            ;;
+    esac
+    if [ -n "${_uu_flag}" ]; then
+        uname "${_uu_flag}" 2>/dev/null
+    else
+        uname 2>/dev/null
+    fi
+    _uu_ec=$?
+    unset _uu_flag
+    return ${_uu_ec}
+}
+
+# =============================================================================
 # Cache folder + persistence storage
 # =============================================================================
 #
@@ -2058,7 +2099,7 @@ util_cache_host_kind() {
         printf '%s' "gitbash"
         return 0
     fi
-    case "$(uname -s 2>/dev/null)" in
+    case "$(util_uname -s)" in
         MINGW*|MSYS*) printf '%s' "gitbash" ;;
         Darwin) printf '%s' "mac" ;;
         *) printf '%s' "linux" ;;
@@ -3346,7 +3387,7 @@ app_help() {
             "app" "${APP_NAME}" \
             "version" "${VERSION}" \
             "message" "Help text available in human mode. Run without --json." \
-            "note" "Use --json with status, about, version, install, uninstall, etc."
+            "note" "Use --json with status, about, version, install, uninstall, etc. Test-purpose overlays: --uname-s and --uname-a."
         return 0
     fi
 
@@ -3387,7 +3428,8 @@ app_help() {
     out_plain "  menu — $(app_menu_text cmd.menu)"
     out_plain "  main — $(app_menu_text cmd.main)"
     if [ "${APP_LANG:-en}" = "en" ]; then
-        out_plain "  Front 5 opens the language board (rows 51 through 63)."
+        out_plain "  Front 6 opens self-management (rows 61 through 66)."
+        out_plain "  Front 7 opens the language board (rows 71 through 83)."
     fi
     out_plain "  ${APP_NAME}                          Pipe or no command off a terminal: install or update this CLI only"
     out_plain "  ${APP_NAME} setup                    Payload: SDKMAN, Java, Maven, and the demo (does not start the app)"
@@ -3435,6 +3477,10 @@ app_help() {
     out_plain "  --quiet, -q            Suppress non-error messages"
     out_plain "  --json                 Machine-readable JSON (implies --quiet)"
     out_plain "  --debug                Extra diagnostics on stderr (suppressed under --json)"
+    out_plain ""
+    out_plain "Test-purpose switches (not operational verbs, not menu rows):"
+    out_plain "  --uname-s WORD         Overlay the -s host line for this run (test fixture)"
+    out_plain "  --uname-a WORD         Overlay the -a host line for this run (test fixture)"
     out_plain ""
     out_plain "Environment:"
     out_plain "  BOOT_LINE              2, 3, springboot2, or springboot3 (default: 3)"
@@ -3741,7 +3787,7 @@ app_menu_text() {
                 *) _val="" ;;
             esac
             ;;
-        L81)
+        L61)
             case "${_lang}" in
                 en) _val='install the Spring Boot payload (default Boot 3.3.5)' ;;
                 zh-Hans) _val='安装 Spring Boot 载荷（默认 3.3.5）' ;;
@@ -3759,7 +3805,7 @@ app_menu_text() {
                 *) _val="" ;;
             esac
             ;;
-        L82)
+        L62)
             case "${_lang}" in
                 en) _val='show the local CLI version' ;;
                 zh-Hans) _val='显示本机 CLI 版本' ;;
@@ -3777,7 +3823,7 @@ app_menu_text() {
                 *) _val="" ;;
             esac
             ;;
-        L83)
+        L63)
             case "${_lang}" in
                 en) _val='show diagnostics' ;;
                 zh-Hans) _val='显示诊断信息' ;;
@@ -3795,7 +3841,7 @@ app_menu_text() {
                 *) _val="" ;;
             esac
             ;;
-        L84)
+        L64)
             case "${_lang}" in
                 en) _val='compare local and remote CLI versions' ;;
                 zh-Hans) _val='比较本地与远程 CLI 版本' ;;
@@ -3813,7 +3859,7 @@ app_menu_text() {
                 *) _val="" ;;
             esac
             ;;
-        L85)
+        L65)
             case "${_lang}" in
                 en) _val='update this CLI from the channel' ;;
                 zh-Hans) _val='从通道更新本 CLI' ;;
@@ -3831,7 +3877,7 @@ app_menu_text() {
                 *) _val="" ;;
             esac
             ;;
-        L86)
+        L66)
             case "${_lang}" in
                 en) _val='remove this CLI' ;;
                 zh-Hans) _val='移除本 CLI' ;;
@@ -4395,43 +4441,43 @@ app_menu_text() {
                 *) _val="" ;;
             esac
             ;;
-        name.51)
+        name.71)
             _val='English'
             ;;
-        name.52)
+        name.72)
             _val='简体中文'
             ;;
-        name.53)
+        name.73)
             _val='繁體中文'
             ;;
-        name.54)
+        name.74)
             _val='Español'
             ;;
-        name.55)
+        name.75)
             _val='العربية'
             ;;
-        name.56)
+        name.76)
             _val='Français'
             ;;
-        name.57)
+        name.77)
             _val='Português'
             ;;
-        name.58)
+        name.78)
             _val='Русский'
             ;;
-        name.59)
+        name.79)
             _val='Deutsch'
             ;;
-        name.60)
+        name.80)
             _val='日本語'
             ;;
-        name.61)
+        name.81)
             _val='한국어'
             ;;
-        name.62)
+        name.82)
             _val='Nederlands'
             ;;
-        name.63)
+        name.83)
             _val='Ελληνικά'
             ;;
         *)
@@ -4644,19 +4690,19 @@ app_cmd_menu_language() {
     local _choice _code _back _bw _rc
     while true; do
         _menu_header
-        out_menu_choice 51 "$(app_menu_text name.51)" "$(_menu_lang_long en)"
-        out_menu_choice 52 "$(app_menu_text name.52)" "$(_menu_lang_long zh-Hans)"
-        out_menu_choice 53 "$(app_menu_text name.53)" "$(_menu_lang_long zh-Hant)"
-        out_menu_choice 54 "$(app_menu_text name.54)" "$(_menu_lang_long es)"
-        out_menu_choice 55 "$(app_menu_text name.55)" "$(_menu_lang_long ar)"
-        out_menu_choice 56 "$(app_menu_text name.56)" "$(_menu_lang_long fr)"
-        out_menu_choice 57 "$(app_menu_text name.57)" "$(_menu_lang_long pt)"
-        out_menu_choice 58 "$(app_menu_text name.58)" "$(_menu_lang_long ru)"
-        out_menu_choice 59 "$(app_menu_text name.59)" "$(_menu_lang_long de)"
-        out_menu_choice 60 "$(app_menu_text name.60)" "$(_menu_lang_long ja)"
-        out_menu_choice 61 "$(app_menu_text name.61)" "$(_menu_lang_long ko)"
-        out_menu_choice 62 "$(app_menu_text name.62)" "$(_menu_lang_long nl)"
-        out_menu_choice 63 "$(app_menu_text name.63)" "$(_menu_lang_long el)"
+        out_menu_choice 71 "$(app_menu_text name.71)" "$(_menu_lang_long en)"
+        out_menu_choice 72 "$(app_menu_text name.72)" "$(_menu_lang_long zh-Hans)"
+        out_menu_choice 73 "$(app_menu_text name.73)" "$(_menu_lang_long zh-Hant)"
+        out_menu_choice 74 "$(app_menu_text name.74)" "$(_menu_lang_long es)"
+        out_menu_choice 75 "$(app_menu_text name.75)" "$(_menu_lang_long ar)"
+        out_menu_choice 76 "$(app_menu_text name.76)" "$(_menu_lang_long fr)"
+        out_menu_choice 77 "$(app_menu_text name.77)" "$(_menu_lang_long pt)"
+        out_menu_choice 78 "$(app_menu_text name.78)" "$(_menu_lang_long ru)"
+        out_menu_choice 79 "$(app_menu_text name.79)" "$(_menu_lang_long de)"
+        out_menu_choice 80 "$(app_menu_text name.80)" "$(_menu_lang_long ja)"
+        out_menu_choice 81 "$(app_menu_text name.81)" "$(_menu_lang_long ko)"
+        out_menu_choice 82 "$(app_menu_text name.82)" "$(_menu_lang_long nl)"
+        out_menu_choice 83 "$(app_menu_text name.83)" "$(_menu_lang_long el)"
         _back=$(app_menu_text back)
         _menu_plain "${_back}"
         _menu_prompt
@@ -4669,19 +4715,19 @@ app_cmd_menu_language() {
             ""|0|"${_bw}")
                 return 0
                 ;;
-            51|english|en|English) _code="en" ;;
-            52|simplified-chinese|zh-hans|zh-Hans|简体中文) _code="zh-Hans" ;;
-            53|traditional-chinese|zh-hant|zh-Hant|繁體中文) _code="zh-Hant" ;;
-            54|spanish|es|Español|español) _code="es" ;;
-            55|arabic|ar|العربية) _code="ar" ;;
-            56|french|fr|Français|français) _code="fr" ;;
-            57|portuguese|pt|Português|português|portugues) _code="pt" ;;
-            58|russian|ru|Русский|русский) _code="ru" ;;
-            59|german|de|Deutsch|deutsch) _code="de" ;;
-            60|japanese|ja|日本語) _code="ja" ;;
-            61|korean|ko|한국어) _code="ko" ;;
-            62|dutch|nl|Nederlands|nederlands) _code="nl" ;;
-            63|greek|el|Ελληνικά|ελληνικά) _code="el" ;;
+            71|english|en|English) _code="en" ;;
+            72|simplified-chinese|zh-hans|zh-Hans|简体中文) _code="zh-Hans" ;;
+            73|traditional-chinese|zh-hant|zh-Hant|繁體中文) _code="zh-Hant" ;;
+            74|spanish|es|Español|español) _code="es" ;;
+            75|arabic|ar|العربية) _code="ar" ;;
+            76|french|fr|Français|français) _code="fr" ;;
+            77|portuguese|pt|Português|português|portugues) _code="pt" ;;
+            78|russian|ru|Русский|русский) _code="ru" ;;
+            79|german|de|Deutsch|deutsch) _code="de" ;;
+            80|japanese|ja|日本語) _code="ja" ;;
+            81|korean|ko|한국어) _code="ko" ;;
+            82|dutch|nl|Nederlands|nederlands) _code="nl" ;;
+            83|greek|el|Ελληνικά|ελληνικά) _code="el" ;;
             *)
                 _menu_bad "${_choice}"
                 continue
@@ -4733,12 +4779,12 @@ app_cmd_menu_self() {
     local _choice _back _bw _rc
     while true; do
         _menu_header
-        out_menu_choice 81 "install" "$(app_menu_text L81)"
-        out_menu_choice 82 "version" "$(app_menu_text L82)"
-        out_menu_choice 83 "about" "$(app_menu_text L83)"
-        out_menu_choice 84 "version-check" "$(app_menu_text L84)"
-        out_menu_choice 85 "self-update" "$(app_menu_text L85)"
-        out_menu_choice 86 "self-uninstall" "$(app_menu_text L86)"
+        out_menu_choice 61 "install" "$(app_menu_text L61)"
+        out_menu_choice 62 "version" "$(app_menu_text L62)"
+        out_menu_choice 63 "about" "$(app_menu_text L63)"
+        out_menu_choice 64 "version-check" "$(app_menu_text L64)"
+        out_menu_choice 65 "self-update" "$(app_menu_text L65)"
+        out_menu_choice 66 "self-uninstall" "$(app_menu_text L66)"
         _back=$(app_menu_text back)
         _menu_plain "${_back}"
         _menu_prompt
@@ -4751,30 +4797,30 @@ app_cmd_menu_self() {
             ""|0|"${_bw}")
                 return 0
                 ;;
-            81|install|setup)
+            61|install|setup)
                 BOOT_LINE="springboot3"
                 BOOT_LINE_SET=1
                 domain_apply_boot_line "${BOOT_LINE}"
                 payload_install || true
                 return 0
                 ;;
-            82|version)
+            62|version)
                 app_version
                 return 0
                 ;;
-            83|about)
+            63|about)
                 app_about
                 return 0
                 ;;
-            84|version-check)
+            64|version-check)
                 ver_check || true
                 return 0
                 ;;
-            85|self-update)
+            65|self-update)
                 inst_self_update || true
                 return 0
                 ;;
-            86|self-uninstall)
+            66|self-uninstall)
                 if inst_self_uninstall; then
                     return 2
                 fi
@@ -4788,7 +4834,7 @@ app_cmd_menu_self() {
 }
 
 app_cmd_menu() {
-    local _choice _c3 _c5 _c8 _back _exit _exw _rc
+    local _choice _c3 _c6 _c7 _back _exit _exw _rc
     if [ "${TTY:-0}" -ne 1 ]; then
         out_die "${APP_NAME} menu requires a terminal. Next: ${APP_NAME} help"
     fi
@@ -4797,16 +4843,16 @@ app_cmd_menu() {
     fi
     while true; do
         _c3=$(app_menu_text cat3)
-        _c5=$(app_menu_text cat5)
-        _c8=$(app_menu_text cat8)
+        _c6=$(app_menu_text cat8)
+        _c7=$(app_menu_text cat5)
         _exit=$(app_menu_text exit)
         _exw="${_exit#9. }"
         _menu_header
         out_menu_choice 1 "Spring Boot 3.3.5" "$(app_menu_text L1)"
         out_menu_choice 2 "Spring Boot 2.7.18" "$(app_menu_text L2)"
         out_menu_choice 3 "${_c3}" "$(app_menu_text L3)"
-        out_menu_choice 5 "${_c5}" "$(app_menu_text L5)"
-        out_menu_choice 8 "${_c8}" "$(app_menu_text L8)"
+        out_menu_choice 6 "${_c6}" "$(app_menu_text L8)"
+        out_menu_choice 7 "${_c7}" "$(app_menu_text L5)"
         _menu_plain "${_exit}"
         _menu_prompt
         if ! read -r _choice; then
@@ -4826,15 +4872,15 @@ app_cmd_menu() {
             3|"${_c3}")
                 app_cmd_menu_setup
                 ;;
-            5|"${_c5}"|language|語言|语言|idioma|langue|Sprache|sprache|言語|언어|لغة|язык|taal|γλώσσα)
-                app_cmd_menu_language
-                ;;
-            8|"${_c8}")
+            6|"${_c6}")
                 app_cmd_menu_self
                 _rc=$?
                 if [ "${_rc}" -eq 2 ]; then
                     return 0
                 fi
+                ;;
+            7|"${_c7}"|language|語言|语言|idioma|langue|Sprache|sprache|言語|언어|لغة|язык|taal|γλώσσα)
+                app_cmd_menu_language
                 ;;
             *)
                 _menu_bad "${_choice}"
@@ -4880,6 +4926,46 @@ app_main() {
     # This must happen early so that PATH, SDKMAN, and user environment
     # are available for ALL sub-commands (about, run, version-check, etc.)
     util_source_user_shell_config
+
+    # Test-purpose host overlays. Before storage so cache kind sees -s.
+    # WORD is the next field. Last occurrence wins. Missing, empty, or
+    # dash-leading dies. Notice --json first so that die is JSON-shaped.
+    # requirement-shell-script-coding.md
+    _uu_saw_json=0
+    for _uu_a in "$@"; do
+        if [ "${_uu_a}" = "--json" ]; then
+            _uu_saw_json=1
+        fi
+    done
+    if [ "${_uu_saw_json}" -eq 1 ]; then
+        JSON=1
+        QUIET=1
+    fi
+    unset _uu_saw_json
+    _uu_expect=""
+    for _uu_a in "$@"; do
+        if [ -n "${_uu_expect}" ]; then
+            case "${_uu_a}" in
+                ""|-*)
+                    out_die "${_uu_expect} needs one host line that does not start with -. Next: pass that line as the next field."
+                    ;;
+            esac
+            if [ "${_uu_expect}" = "--uname-s" ]; then
+                UNAME_S_OVERLAY="${_uu_a}"
+            else
+                UNAME_A_OVERLAY="${_uu_a}"
+            fi
+            _uu_expect=""
+            continue
+        fi
+        case "${_uu_a}" in
+            --uname-s|--uname-a) _uu_expect="${_uu_a}" ;;
+        esac
+    done
+    if [ -n "${_uu_expect}" ]; then
+        out_die "${_uu_expect} needs one host line that does not start with -. Next: pass that line as the next field."
+    fi
+    unset _uu_a _uu_expect
 
     # Cache folder and persistence (requirement-shell-cli-storage.md).
     # STORAGE_DIR is this host's 1st fallback. It is not an environment override.
@@ -4949,6 +5035,22 @@ app_main() {
             --quiet|-q)     QUIET=1 ;;
             --json)         JSON=1; QUIET=1 ;;
             --debug)        DEBUG=1 ;;
+            --uname-s|--uname-a)
+                if [ $# -lt 2 ]; then
+                    out_die "$1 needs one host line that does not start with -. Next: pass that line as the next field."
+                fi
+                case "$2" in
+                    ""|-*)
+                        out_die "$1 needs one host line that does not start with -. Next: pass that line as the next field."
+                        ;;
+                esac
+                if [ "$1" = "--uname-s" ]; then
+                    UNAME_S_OVERLAY="$2"
+                else
+                    UNAME_A_OVERLAY="$2"
+                fi
+                shift
+                ;;
             --force)        FORCE=1; FORCE_REINSTALL=1; domain_payload_flag=1 ;;
             --force-user)   FORCE_USER=1; domain_payload_flag=1 ;;
             --force-root)   FORCE_ROOT=1; FORCE_GLOBAL=1; domain_payload_flag=1 ;;
